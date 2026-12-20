@@ -2,7 +2,7 @@
 
 # Hi, I’m Nunu Rai <img width="80" src="kitten.svg" alt="A blinking kitten">
 
-Computer Science at the University of Westminster · London · Graduating July 2027
+BSc Computer Science at the University of Westminster 🍄 Graduating July 2027 🍄 London 
 
 I build web apps and machine learning tools. After working in dental practice management, I’m exploring healthcare AI. My final-year project, **RetinaScope**, studies how image preprocessing affects diabetic retinopathy grading.
 
