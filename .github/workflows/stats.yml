@@ -13,13 +13,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Organise profile images
+        run: |
+          if [ -d assets ]; then exit 0; fi
+          mkdir assets
+          git mv -- *.svg assets/
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for name in ['README.md', 'update.py', 'calendar_card.py']:
+              f = Path(name)
+              text = f.read_text()
+              for image in Path('assets').glob('*.svg'):
+                  text = text.replace('"'+image.name+'"', '"assets/'+image.name+'"').replace('('+image.name+')', '(assets/'+image.name+')').replace("'"+image.name+"'", "'assets/"+image.name+"'")
+              f.write_text(text)
+          for src in re.findall(r'assets/[\w-]+\.svg', Path('README.md').read_text()):
+              assert Path(src).is_file(), src
+          assert all(Path('assets', n+'.svg').is_file() for n in ['day','night','stats','languages','garden'])
+          PY
+          git config user.name github-actions[bot]
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md update.py calendar_card.py
+          git commit -m "Move profile SVGs into assets and update image paths"
+          git push
       - run: python3 update.py && python3 calendar_card.py
         env:
           GH_TOKEN: ${{ github.token }}
       - run: |
           git config user.name github-actions[bot]
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats.svg languages.svg garden.svg
+          git add assets/stats.svg assets/languages.svg assets/garden.svg
           git diff --cached --quiet && exit 0
           git commit -m "Refresh public project stats"
           git push
