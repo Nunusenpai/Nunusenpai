@@ -14,9 +14,7 @@ I build web apps and machine learning tools. After working in dental practice ma
 
 ## Featured projects
 
-[![Breast cancer survival — Pruning cut tree nodes by 94% and test-set mean absolute error by 26%.](work0.svg)](https://github.com/Nunusenpai/breast-cancer-survival-prediction) [![MLOps pipeline API — A REST API to manage ML workspaces, models and evaluation metrics.](work1.svg)](https://github.com/Nunusenpai/mlops-pipeline-api) [![Django team project — Team messaging with a directory and Excel import.](work2.svg)](https://github.com/jrsdc/django_unchained_project) ![RetinaScope — Coming soon. Planned tools include Python, PyTorch, Streamlit, OpenCV, Pillow, NumPy, pandas, scikit-learn, Matplotlib and pytorch-grad-cam.](work3.svg) 
-
-[View my Django contribution](https://github.com/jrsdc/django_unchained_project/commit/8d244ca8e44b3dc963471fa23da8113caa3bfb2c)
+[![Breast cancer survival — Pruning cut tree nodes by 94% and test-set mean absolute error by 26%.](work0.svg)](https://github.com/Nunusenpai/breast-cancer-survival-prediction) [![MLOps pipeline API — A REST API to manage ML workspaces, models and evaluation metrics.](work1.svg)](https://github.com/Nunusenpai/mlops-pipeline-api) [![Django team project — Team messaging with a directory and Excel import.](work2.svg)](https://github.com/jrsdc/django_unchained_project/commit/8d244ca8e44b3dc963471fa23da8113caa3bfb2c) ![RetinaScope — Coming soon. Planned tools include Python, PyTorch, Streamlit, OpenCV, Pillow, NumPy, pandas, scikit-learn, Matplotlib and pytorch-grad-cam.](work3.svg) 
 
 ## GitHub stats
 
