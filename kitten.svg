@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 66">
+<style>@keyframes wag{to{transform:rotate(-32deg)}}@keyframes blink{0%,88%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}@media(prefers-reduced-motion:no-preference){#tail{transform-origin:78px 47px;animation:wag 1.5s ease-in-out infinite alternate}#eyes{transform-origin:34px 35px;animation:blink 3s infinite}}</style>
+<ellipse cx="57" cy="57" rx="47" ry="5" fill="#cc96ab" opacity=".45"/>
+<g stroke="#624753" stroke-width="2.6" stroke-linejoin="round" fill="#fff1de">
+<g id="tail" fill="none" stroke-linecap="round"><path d="M77 47Q104 56 108 29" stroke-width="13"/><path d="M77 47Q104 56 108 29" stroke="#ffc093" stroke-width="8"/></g>
+<path d="M30 54Q27 25 59 22Q91 20 91 48Q91 57 77 56Z"/>
+<path d="M59 23q4 18 17 15l8-6q-8-11-25-9" fill="#ffc093" stroke="none"/>
+<path d="M12 32L14 10Q16 7 29 19Q35 17 41 19Q56 6 57 12L58 34Q62 53 35 53Q7 52 12 32Z"/>
+<path d="M16 14L24 21L16 25M54 14L46 21L54 25" fill="#ffafbd" stroke="none"/>
+<g id="eyes" fill="#513643" stroke="none"><circle cx="24" cy="35" r="3"/><circle cx="46" cy="35" r="3"/></g>
+<path d="M31 40q2 4 4 0q2 4 4 0" fill="none" stroke-width="1.6"/>
+<path d="M17 40h7m22 0h7" stroke="#ffabb1" stroke-width="4"/>
+<ellipse cx="28" cy="53" rx="8" ry="5"/><ellipse cx="46" cy="53" rx="8" ry="5"/>
+</g></svg>
