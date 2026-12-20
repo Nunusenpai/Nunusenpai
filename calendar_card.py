@@ -24,4 +24,4 @@ for i,week in enumerate(weeks):
   if v is not None:s+=cell(round(18+i*711/len(weeks),2),43+j*13,v)
 for i in range(5):s+=cell(605+i*15,149,i)
 s+='<text x="18" y="160" font-size="14">One square per day</text><text x="566" y="160" font-size="14">Less</text><text x="688" y="160" font-size="14">More</text></svg>'
-open('garden.svg','w').write(s)
+open('assets/garden.svg','w').write(s)

@@ -32,6 +32,6 @@ if __name__=='__main__':
    c=['#ed75a8','#b499df','#6ebda9','#ffa872','#82b1ed'][i]
    s+=f'<path fill="{c}" transform="translate(18 {y-10})" d="M0 2h2V0h4v2h2V0h4v2h2v5h-2v2h-2v2H8v2H6v-2H4V9H2V7H0Z"/>'+label(42,y,k)+label(348,y,v,14,700,'end')
   open(file,'w').write(s+'</svg>')
- card('GitHub stats',note,stats,'stats.svg')
+ card('GitHub stats',note,stats,'assets/stats.svg')
  top=langs.most_common(5)
- card('Most used languages',caption,[(k,f'{v/sum(langs.values()):.1%}') for k,v in top],'languages.svg')
+ card('Most used languages',caption,[(k,f'{v/sum(langs.values()):.1%}') for k,v in top],'assets/languages.svg')
