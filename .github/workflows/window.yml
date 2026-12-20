@@ -1,0 +1,25 @@
+name: London window
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3 6,7,18,19 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  window:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          hour=$(TZ=Europe/London date +%-H)
+          scene=night
+          if [ "$hour" -ge 7 ] && [ "$hour" -lt 19 ]; then scene=day; fi
+          sed -i -E "s/(day|night)\.svg/$scene.svg/g" README.md
+          git diff --quiet && exit 0
+          git config user.name github-actions[bot]
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "London window · $scene"
+          git push
