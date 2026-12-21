@@ -18,7 +18,7 @@ I build web apps and machine learning tools. After working in dental practice ma
 
 ## Featured projects
 
-[![Breast cancer survival — Pruning cut tree nodes by 94% and test-set mean absolute error by 26%.](assets/work0.svg)](https://github.com/Nunusenpai/breast-cancer-survival-prediction) [![MLOps pipeline API — A REST API to manage ML workspaces, models and evaluation metrics.](assets/work1.svg)](https://github.com/Nunusenpai/mlops-pipeline-api) [![Django team project — Team messaging with a directory and Excel import.](assets/work2.svg)](https://github.com/jrsdc/django_unchained_project/commit/8d244ca8e44b3dc963471fa23da8113caa3bfb2c) ![Flower & Coffee — A photography portfolio where my client can sign in, personalise galleries, edit captions and prices, then preview and publish changes. JavaScript, Cloudflare Workers, R2 and Brevo.](assets/work3.svg) 
+[![Breast cancer survival — Pruning cut tree nodes by 94% and test-set mean absolute error by 26%.](assets/work0.svg)](https://github.com/Nunusenpai/breast-cancer-survival-prediction) [![MLOps pipeline API — A REST API to manage ML workspaces, models and evaluation metrics.](assets/work1.svg)](https://github.com/Nunusenpai/mlops-pipeline-api) [![Django team project — Team messaging with a directory and Excel import.](assets/work2.svg)](https://github.com/jrsdc/django_unchained_project/commit/8d244ca8e44b3dc963471fa23da8113caa3bfb2c) [![Flower & Coffee — A photography portfolio where my client can sign in, personalise galleries, edit captions and prices, then preview and publish changes. JavaScript, Cloudflare Workers, R2 and Brevo.](assets/work3.svg)](flowerncoffee/README.md) 
 
 ## GitHub stats
 
