@@ -4,7 +4,7 @@
 
 BSc Computer Science at the University of Westminster 🍄 Graduating July 2027 🍄 London 
 
-I build web apps and machine learning tools. After working in dental practice management, I’m exploring healthcare AI.
+I enjoy building web apps and ML tools. I’m interested in AI engineering and turning ML models into practical applications. My background in dental practice management has also inspired me to explore healthcare AI.
 
 [![Projects](assets/projects.svg)](#featured-projects) [![Stats](assets/stats-link.svg)](#github-stats) [![LinkedIn](assets/linkedin.svg)](https://www.linkedin.com/in/nunu-rai-771281261/)
 
