@@ -14,9 +14,7 @@ I build web apps and machine learning tools. After working in dental practice ma
 
 ## Current Project
 
-**RetinaScope** is my final-year project. I’m investigating how preprocessing retinal photographs affects how accurately a model grades diabetic retinopathy. I’m also exploring how Grad-CAM can highlight the areas that influence each prediction.
-
-**Planned tools** · Python, PyTorch, Streamlit, OpenCV, Pillow, NumPy, pandas, scikit-learn, Matplotlib and pytorch-grad-cam.
+![RetinaScope is my final-year project. I’m investigating how preprocessing retinal photographs affects how accurately a model grades diabetic retinopathy. I’m also exploring how Grad-CAM can highlight the areas that influence each prediction. Planned tools · Python, PyTorch, Streamlit, OpenCV, Pillow, NumPy, pandas, scikit-learn, Matplotlib and pytorch-grad-cam.](assets/retinascope.svg)
 
 ## Featured projects
 
