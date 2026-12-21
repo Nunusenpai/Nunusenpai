@@ -2,11 +2,8 @@
  <rect x="1" y="1" width="368" height="130" rx="11" fill="#fff4fa" stroke="#ffc1df" stroke-width="2"/>
  <path d="M1 12Q1 1 12 1H358Q369 1 369 12V30H1Z" fill="#ffc1df"/>
  <g fill="white"><circle cx="16" cy="16" r="4"/><circle cx="30" cy="16" r="4"/><circle cx="44" cy="16" r="4"/></g>
- <text x="353" y="20" text-anchor="end" font-size="12" font-weight="bold" font-family="monospace">IN PROGRESS</text>
- <rect x="14" y="45" width="50" height="50" rx="9" fill="#ffc1df"/><g transform="translate(23 56)"><rect x="8" y="0" width="4" height="4" fill="#ab3166"/><rect x="12" y="0" width="4" height="4" fill="#ab3166"/><rect x="16" y="0" width="4" height="4" fill="#ab3166"/><rect x="20" y="0" width="4" height="4" fill="#ab3166"/><rect x="4" y="4" width="4" height="4" fill="#ab3166"/><rect x="8" y="4" width="4" height="4" fill="#fff7ed"/><rect x="12" y="4" width="4" height="4" fill="#fff7ed"/><rect x="16" y="4" width="4" height="4" fill="#fff7ed"/><rect x="20" y="4" width="4" height="4" fill="#fff7ed"/><rect x="24" y="4" width="4" height="4" fill="#ab3166"/><rect x="4" y="8" width="4" height="4" fill="#ab3166"/><rect x="8" y="8" width="4" height="4" fill="#ab3166"/><rect x="12" y="8" width="4" height="4" fill="#ab3166"/><rect x="16" y="8" width="4" height="4" fill="#ab3166"/><rect x="20" y="8" width="4" height="4" fill="#fff7ed"/><rect x="24" y="8" width="4" height="4" fill="#ab3166"/><rect x="12" y="12" width="4" height="4" fill="#ab3166"/><rect x="16" y="12" width="4" height="4" fill="#fff7ed"/><rect x="20" y="12" width="4" height="4" fill="#fff7ed"/><rect x="24" y="12" width="4" height="4" fill="#ab3166"/><rect x="12" y="16" width="4" height="4" fill="#ab3166"/><rect x="16" y="16" width="4" height="4" fill="#ab3166"/><rect x="12" y="24" width="4" height="4" fill="#ab3166"/><rect x="16" y="24" width="4" height="4" fill="#ab3166"/></g>
- <text x="76" y="56" font-size="17" font-weight="bold">RetinaScope</text>
-<text x="76" y="74" font-size="14">Coming soon</text>
-<g font-size="12" fill="#902451" font-weight="bold">
-<text x="76" y="91">Python · PyTorch · Streamlit</text>
-<text x="76" y="106">OpenCV · Pillow · NumPy · pandas</text>
-<text x="76" y="121">scikit-learn · Matplotlib · pytorch-grad-cam</text></g></svg>
+ <text x="353" y="20" text-anchor="end" font-size="12" font-weight="bold" font-family="monospace">PHOTOGRAPHY PORTFOLIO</text>
+ <rect x="14" y="45" width="50" height="50" rx="9" fill="#ffc1df"/><g transform="translate(23 56)" fill="#ab3166"><path d="M0 4H8V0H24V4H32V28H0Z"/><circle cx="16" cy="16" r="10" fill="#fff4fa"/><circle cx="16" cy="16" r="6"/><rect x="25" y="7" width="4" height="3" fill="white"/></g>
+<text x="76" y="53" font-size="17" font-weight="bold">Flower &amp; Coffee</text>
+<g font-size="13.5"><text x="76" y="72">My client can sign in to personalise their</text><text x="76" y="89">galleries, edit captions and prices, then</text><text x="76" y="106">preview and publish changes.</text></g>
+<text x="76" y="123" font-size="12" font-weight="bold" fill="#902451">JavaScript, Cloudflare Workers, R2, Brevo</text></svg>
