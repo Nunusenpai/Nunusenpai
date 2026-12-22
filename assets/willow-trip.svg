@@ -165,4 +165,10 @@
 <path d="M31 40q2 4 4 0q2 4 4 0" fill="none" stroke-width="1.6"/>
 <path d="M17 40h7m22 0h7" stroke="#ffabb1" stroke-width="4"/>
 <ellipse cx="28" cy="53" rx="8" ry="5"/><ellipse cx="46" cy="53" rx="8" ry="5"/>
-</g></svg></g></g><style>@keyframes love{0%,100%{opacity:0;transform:translateY(1px)}25%,68%{opacity:1}95%{opacity:0;transform:translateY(-20px)}}@media(prefers-reduced-motion:no-preference){.love{animation:love 2.6s ease-out infinite}}</style><g transform="translate(177 91)"><path class="love" style="animation-delay:-0.0s" d="M0 0h3v2h2v-2h3v4H6v2H5v1H3V6H2V4H0Z" fill="#ff9bbc" stroke="#aa416d" stroke-width=".5"/></g><g transform="translate(188 87)"><path class="love" style="animation-delay:-0.7s" d="M0 0h3v2h2v-2h3v4H6v2H5v1H3V6H2V4H0Z" fill="#ff9bbc" stroke="#aa416d" stroke-width=".5"/></g></svg>
+</g></svg></g></g><style>@keyframes love{0%,100%{opacity:0;transform:translateY(1px)}25%,68%{opacity:1}95%{opacity:0;transform:translateY(-20px)}}@media(prefers-reduced-motion:no-preference){.love{animation:love 2.6s ease-out infinite}}</style><g transform="translate(177 91)"><path class="love" style="animation-delay:-0.0s" d="M0 0h3v2h2v-2h3v4H6v2H5v1H3V6H2V4H0Z" fill="#ff9bbc" stroke="#aa416d" stroke-width=".5"/></g><g transform="translate(188 87)"><path class="love" style="animation-delay:-0.7s" d="M0 0h3v2h2v-2h3v4H6v2H5v1H3V6H2V4H0Z" fill="#ff9bbc" stroke="#aa416d" stroke-width=".5"/></g><g transform="translate(109 45)" stroke-linejoin="round">
+<rect width="76" height="24" y="2" rx="8" fill="#542848" stroke="#421f39" stroke-width="1.5"/>
+<rect width="76" height="24" rx="8" fill="#ffaccb" stroke="#602d50" stroke-width="1.5"/>
+<rect x="2" y="2" width="72" height="19.5" rx="6" fill="none" stroke="#ffe7e9"/>
+<path d="M13 7V17L21 12Z" fill="#793453"/>
+<path fill="none" stroke="#632746" stroke-width="2" stroke-linecap="square" d="M28 17V7H34V13H28 M40 7V17H46 M51 17V9L53 7H55L57 9V17M51 13H57 M62 7V10L65 13L68 10V7M65 13V17"/>
+</g></svg>
