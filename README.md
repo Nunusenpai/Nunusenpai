@@ -28,27 +28,22 @@ I enjoy building web apps and ML tools. I’m interested in AI engineering and t
 
 ## 🎀 Nunu’s Little Arcade
 
-<img src="assets/little-arcade.svg" width="100%" alt="Three scenes from my pixel café — the moonlit willow, sleeping kitten and pink laptop">
+Tap a scene to play as a guest. Share your best scores on [GitHub](https://github.com/Nunusenpai/Nunusenpai/issues/1) if you’d like to join the leaderboard.
 
-<details>
-<summary><strong>🌙 Little Adventure</strong> · Help kitty cross the stream</summary>
+### [🌷 Contribution Chase · Play ▶](https://nunusenpai.github.io/Nunusenpai/#chase)
 
-<img src="assets/willow-trip.svg" width="540" alt="My bow-wearing kitten hops across a lily pad towards the cottage under the moon">
+<a href="https://nunusenpai.github.io/Nunusenpai/#chase"><img src="assets/garden-chase.svg" width="480" alt="Play 🌷 Contribution Chase"></a>
 
-</details>
+Collect every pink square as fast as you can.
 
-<details>
-<summary><strong>🥛 Feed the Kitten</strong> · Slide over a bowl of milk</summary>
+### [🥛 Feed the Kitten · Play ▶](https://nunusenpai.github.io/Nunusenpai/#kitten)
 
-<img src="assets/kitten-treat.svg" width="630" alt="A bowl of milk slides up to the kitten on her gingham cushion as little hearts float up">
+<a href="https://nunusenpai.github.io/Nunusenpai/#kitten"><img src="assets/kitten-treat.svg" width="480" alt="Play 🥛 Feed the Kitten"></a>
 
-</details>
+Pet her, play with her or spend your berries and coins on treats.
 
-<details>
-<summary><strong>🌷 Contribution Chase</strong> · Wake up the café laptop</summary>
+### [🎀 Nunu’s Adventure · Play ▶](https://nunusenpai.github.io/Nunusenpai/#adventure)
 
-<img src="assets/garden-chase.svg" width="554" alt="A tiny kitten follows the pink squares from my contribution garden across the laptop screen">
+<a href="https://nunusenpai.github.io/Nunusenpai/#adventure"><img src="assets/willow-trip.svg" width="480" alt="Play 🎀 Nunu’s Adventure"></a>
 
-<sub>Kitty’s route follows my contribution garden on 22 December 2026.</sub>
-
-</details>
+Jump across the stream with three lives or take it easy in Cosy mode.
