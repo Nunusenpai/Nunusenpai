@@ -7,7 +7,13 @@
 <path d="M59 23q4 18 17 15l8-6q-8-11-25-9" fill="#ffc093" stroke="none"/>
 <path d="M12 32L14 10Q16 7 29 19Q35 17 41 19Q56 6 57 12L58 34Q62 53 35 53Q7 52 12 32Z"/>
 <path d="M16 14L24 21L16 25M54 14L46 21L54 25" fill="#ffafbd" stroke="none"/>
-<g id="eyes" fill="#513643" stroke="none"><circle cx="24" cy="35" r="3"/><circle cx="46" cy="35" r="3"/></g>
+<g transform="translate(52 17) rotate(22)" stroke="#874962" stroke-width="1.6" fill="#ffc4dc">
+<path d="M0 0Q-12-12-11-1Q-12 10 0 2Q12 10 11-1Q12-12 0 0Z"/>
+<path d="M-6-1L-2 1L-6 2M6-1L2 1L6 2" fill="none" stroke="#e688ad" stroke-linecap="round"/>
+<circle r="3.2" fill="#ffa8ca"/><path d="M-9-2Q-9-5-6-3M6-3Q9-5 9-2" stroke="#fff3fa" fill="none" stroke-linecap="round"/>
+</g>
+<g id="eyes" fill="#513643" stroke="none"><path d="M22 34Q19 34 18 32M23 33Q21 32 21 30M48 34Q51 34 52 32M47 33Q49 32 49 30" stroke="#513643" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+<circle cx="24" cy="35" r="3"/><circle cx="46" cy="35" r="3"/></g>
 <path d="M31 40q2 4 4 0q2 4 4 0" fill="none" stroke-width="1.6"/>
 <path d="M17 40h7m22 0h7" stroke="#ffabb1" stroke-width="4"/>
 <ellipse cx="28" cy="53" rx="8" ry="5"/><ellipse cx="46" cy="53" rx="8" ry="5"/>
