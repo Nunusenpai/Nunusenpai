@@ -25,3 +25,30 @@ I enjoy building web apps and ML tools. I’m interested in AI engineering and t
 <img src="assets/stats.svg" width="370" alt="GitHub stats"> <img src="assets/languages.svg" width="370" alt="Most used languages">
 
 [![Contribution garden](assets/garden.svg)](https://github.com/Nunusenpai?tab=overview)
+
+## 🎀 Nunu’s Little Arcade
+
+<img src="assets/little-arcade.svg" width="100%" alt="Three scenes from my pixel café — the moonlit willow, sleeping kitten and pink laptop">
+
+<details>
+<summary><strong>🌙 Little Adventure</strong> · Help kitty cross the stream</summary>
+
+<img src="assets/willow-trip.svg" width="540" alt="My bow-wearing kitten hops across a lily pad towards the cottage under the moon">
+
+</details>
+
+<details>
+<summary><strong>🥛 Feed the Kitten</strong> · Slide over a bowl of milk</summary>
+
+<img src="assets/kitten-treat.svg" width="630" alt="A bowl of milk slides up to the kitten on her gingham cushion as little hearts float up">
+
+</details>
+
+<details>
+<summary><strong>🌷 Contribution Chase</strong> · Wake up the café laptop</summary>
+
+<img src="assets/garden-chase.svg" width="554" alt="A tiny kitten follows the pink squares from my contribution garden across the laptop screen">
+
+<sub>Kitty’s route follows my contribution garden on 22 December 2026.</sub>
+
+</details>
