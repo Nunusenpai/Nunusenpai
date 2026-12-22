@@ -56,9 +56,11 @@ function bar(...items){let s=items.map(x=>'<span>'+x+'</span>').join('');if($('h
 function clean(){tools.replaceChildren();msg.textContent='';held=''}
 const stages=['Easy','Medium','Hard','Harder','Hardest']
 function level(d){return Math.min(4,Math.floor(d/1200))}
-function pace(d){return Math.min(350,Math.sqrt(130**2+7.5*d))/speed(d)}
+// Chrome Dino's 60 Hz desktop pace scaled from 600 to 400 world units.
+// v² = v0² + 2ad keeps acceleration independent of display refresh rate.
+function pace(d){return Math.min(520,Math.sqrt(240**2+4.8*d))/speed(d)}
 function speed(d){return Math.min(164,96+d*68/4800)}
-function menu(){save();clean();mode='menu';run=null;bar('♥♥♥','Willow Creek','Easy → Hardest+');btn('Start adventure',begin,true);tip.textContent='Start with three lives. Collect 300 strawberries or a pink heart to restore one life, up to three. Tap Space for a short hop. Hold it for a high jump. Land on the lily pad and jump again. The pace keeps climbing past Hardest. Watch for changes in the gaps.'}
+function menu(){save();clean();mode='menu';run=null;bar('♥♥♥','Willow Creek','Easy → Hardest+');btn('Start adventure',begin,true);tip.textContent='Start with three lives. Collect 100 strawberries or a pink heart to restore one life, up to three. Tap Space for a short hop. Hold it for a high jump. Land on the lily pad and jump again. The pace keeps climbing past Hardest. Watch for changes in the gaps.'}
 function begin(){clean();mode='play';run={held:false,rising:false,hp:3,d:0,y:143,v:0,ground:true,shield:0,fruit:0,score:0,bonus:0,objects:[],next:170,index:0,buffer:0,coyote:0};playTools();beep()}
 function playTools(){clean();let b=btn('Hold to jump ↑',()=>{},true);wire(b);btn('Pause',pause);tip.textContent='Tap for a hop. Hold Space, the scene or the jump button to go higher. Release to shorten the jump. Land on the lily pad, then jump again. P pauses.'}
 function wire(el){
@@ -105,7 +107,7 @@ if(mode==='play'){
  for(let o of r.objects){let dx=Math.abs(o.x-r.d)
  if(o.k==='river'||o.k==='hole'){if(o.k==='river'?dx<o.w&&dx>o.pad:dx<23)floor=false;continue}
  if(o.y){if(dx<14&&Math.abs(r.y-8-o.y)<16){o.got=true;let heal=o.k==='heart'
- if(!heal){r.fruit++;r.bonus+=10;heal=r.fruit%300===0}else r.bonus+=20
+ if(!heal){r.fruit++;r.bonus+=10;heal=r.fruit%100===0}else r.bonus+=20
  if(heal)r.hp=Math.min(3,r.hp+1)
  beep(760);save()}continue}
  if(dx<16&&r.y>(o.k==='bee'?121:o.k==='log'?126:130))hurt=true}
@@ -125,7 +127,7 @@ if(mode==='play'){
  else if(o.y)txt('💗',x,o.y+4,13)
  else obstacle(o,x)}
  g.globalAlpha=r.shield>0&&sin(t*20)>0?.52:1;cat(64,r.y,1,mode==='over',mode==='play'&&r.ground,r.shield>1.55);g.globalAlpha=1
- bar('♥'.repeat(r.hp)+'♡'.repeat(3-r.hp),'🍓 '+(r.fruit%300)+'/300',stages[level(r.d)]+(r.d>=8000?' +':''),Math.floor(r.d/10)+' m','Score '+r.score)
+ bar('♥'.repeat(r.hp)+'♡'.repeat(3-r.hp),'🍓 '+(r.fruit%100)+'/100',stages[level(r.d)]+(r.d>=8000?' +':''),Math.floor(r.d/10)+' m','Score '+r.score)
  if(mode==='over'){sky();land(0,400);cat(58,142,1.6,true)}
  if(mode==='over'||mode==='pause'){R(64,39,272,67,ink);R(66,41,268,63,'#fff2eb');txt(mode==='over'?'Oops! Kitty needs a little nap.':'Paused',200,66,12);txt('Score '+r.score+'   Best '+p.best+'   Berries '+r.fruit,200,88,10)}
 }
