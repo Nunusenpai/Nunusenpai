@@ -69,7 +69,7 @@ function wire(el){
 }
 function release(){if(run)run.held=false}
 function pause(){release();if(mode==='play'){mode='pause';clean();btn('Resume',pause,true);btn('Go Home',menu)}else if(mode==='pause'){mode='play';playTools()}}
-function jump(){if(mode==='play'&&!run.held){run.held=true;run.buffer=.07}}
+function jump(){if(mode==='play'&&!run.held){run.held=true;run.buffer=.12}}
 function over(){mode='over';clean();btn('Try Again',begin,true);btn('Go Home',menu);tip.textContent='Take a little nap, then try again.';beep(270,.4,90)}
 function land(x,w){R(x,143,w,47,'#ad6872');R(x,146,w,41,'#d89380');R(x,143,w,8,'#629268');R(x,142,w,5,'#aede82')
 for(let i=4;i<w-3;i+=9){R(x+i,150+i%25,4,2,'#f2b191');R(x+i,142-i%4,2,4,'#aede82');if(i%5===0){R(x+i,137,1,6,'#5b995d');R(x+i-1,136,4,3,cream);R(x+i,137,2,1,'#ffb651')}}}
@@ -89,7 +89,7 @@ if(mode==='play'){
  let n=r.index++,x=r.next,l=level(x),pool=['snail','thorns','river','mushroom','log','hole','bee']
  let k=pool[(n+Math.floor(n/7)*2)%7]
  if(r.last==='river'&&k==='river')k='log'
- let w=Math.round(speed(x)*(.62+.02*l)),pad=10-l
+ let w=Math.round(speed(x)*(.62+.02*l)),pad=15-l
  r.objects.push({x,k,w,pad},{x:x-(k==='river'?w+18:55),k:'berry',y:133},{x,k:'berry',y:k==='river'?132:96},{x:x+(k==='river'?w+12:54),k:n%32===9?'heart':'berry',y:k==='river'?112:132})
  let nextRiver=pool[(n+1+Math.floor((n+1)/7)*2)%7]==='river'
  r.next+=Math.max(165-13*l+(n*17%21),speed(x+260)*1.04+10)+Math.random()*(l<2?48:35)+(k==='river'?w+12:0)+(nextRiver?w+14:0)
