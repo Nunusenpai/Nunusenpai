@@ -26,48 +26,20 @@ I enjoy building web apps and ML tools. I’m interested in AI engineering and t
 
 [![Contribution garden](assets/garden.svg)](https://github.com/Nunusenpai?tab=overview)
 
-## 🎀 Nunu’s Little Arcade
+## 🍄 My Little Arcade
 
-### Closer look at this cutie
+### Closer look at this cutie first
 
 <img src="assets/kitten-treat.svg" width="100%" alt="Kitty on her pink cushion with a bowl of milk and a steaming mug">
 
-### 🎀 Nunu’s Adventure
+### 🍄 Nunu’s Adventure
 
 <a href="https://nunusenpai.github.io/Nunusenpai/#adventure"><img src="assets/willow-trip.svg" width="100%" alt="Play Nunu’s Adventure — Kitty crossing the stream beneath the willow"></a>
 
 Can you get Kitty to the cottage with dry paws?
 
-<details>
-<summary>🌊 Jump straight across</summary>
-
-Splash! The far bank is out of reach. Look for a halfway point.
-
-</details>
-
-<details>
-<summary>🪷 Hop onto the lily pad</summary>
-
-The pad wobbles. What next?
-
-<details>
-<summary>Wait for the water to settle</summary>
-
-🏡 One gentle leap and Kitty lands on the cottage doorstep. You found three strawberries! 🍓🍓🍓
-
-</details>
-
-<details>
-<summary>Leap right away</summary>
-
-The pad tips and Kitty dips a paw in the water. Try waiting a moment.
-
-</details>
-
-</details>
 
 Tap Space for a short hop or hold it for a high jump. On mobile, press and hold the game screen. Aim for the lily pad, then jump again to reach the far bank.
 
-Start with three lives. Collect 300 strawberries or pick up a heart to restore one life, up to three. The trail gets faster and the lily pads get smaller as you go.
+Collect 100 strawberries or pick up a heart to restore one life, up to three. The trail gets faster and the lily pads get smaller as you go.
 
-[▶ Play Nunu’s Adventure with keyboard or touch controls](https://nunusenpai.github.io/Nunusenpai/#adventure)
