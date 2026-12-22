@@ -55,13 +55,15 @@ function sky(d=0){
 function btn(label,fn,primary=false,parent=tools){let b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.onclick=()=>{b.blur();fn()};parent.append(b);return b}
 function bar(...items){let s=items.map(x=>'<span>'+x+'</span>').join('');if($('hud').innerHTML!==s)$('hud').innerHTML=s}
 function clean(){tools.replaceChildren();msg.textContent='';held=''}
-const stages=['Easy','Medium','Hard','Harder','Hardest']
-function level(d){return Math.min(4,Math.floor(d/1200))}
+const stages=['Easy','Medium','Hard','Harder','Hardest','Hardest+']
+// Five equal speed intervals. Hardest+ starts at the speed cap.
+function scrollSpeed(d){return Math.min(520,Math.sqrt(240**2+4.8*d))}
+function level(d){return Math.floor((scrollSpeed(d)-240)/56)}
 // Chrome Dino's 60 Hz desktop pace scaled from 600 to 400 world units.
 // v² = v0² + 2ad keeps acceleration independent of display refresh rate.
-function pace(d){return Math.min(520,Math.sqrt(240**2+4.8*d))/speed(d)}
+function pace(d){return scrollSpeed(d)/speed(d)}
 function speed(d){return Math.min(164,96+d*68/4800)}
-function menu(){$('player').hidden=false;save();clean();mode='menu';run=null;bar('♥♥♥','Willow Creek','Easy → Hardest+');btn('Start adventure',begin,true);tip.textContent='Start with three lives. Collect 100 strawberries or a pink heart to restore one life, up to three. Tap Space for a short hop. Hold it for a high jump. Land on the lily pad and jump again. The pace keeps climbing past Hardest. Watch for changes in the gaps.'}
+function menu(){$('player').hidden=false;save();clean();mode='menu';run=null;bar('♥♥♥','Willow Creek','Easy → Hardest+');btn('Start adventure',begin,true);tip.textContent='Start with three lives. Collect 100 strawberries or a pink heart to restore one life, up to three. Tap Space for a short hop. Hold it for a high jump. Land on the lily pad and jump again. Hardest+ starts at top speed, about 117 seconds into a run. Watch for changes in the gaps.'}
 function begin(){$('nick').blur();$('player').hidden=true;clean();mode='play';run={held:false,rising:false,hp:3,d:0,y:143,v:0,ground:true,shield:0,fruit:0,score:0,bonus:0,objects:[],next:170,index:0,buffer:0,coyote:0};playTools();beep()}
 function playTools(){clean();let b=btn('Hold to jump ↑',()=>{},true);wire(b);btn('Pause',pause);tip.textContent='Tap for a hop. Hold Space, the scene or the jump button to go higher. Release to shorten the jump. Land on the lily pad, then jump again. P pauses.'}
 function wire(el){
@@ -89,7 +91,7 @@ let r=run
 if(mode==='play'){
  r.d+=dt*speed(r.d);r.shield=Math.max(0,r.shield-dt)
  while(r.next<r.d+460){
- let n=r.index++,x=r.next,l=level(x),pool=['snail','thorns','river','mushroom','log','hole','bee']
+ let n=r.index++,x=r.next,l=Math.min(4,level(x)),pool=['snail','thorns','river','mushroom','log','hole','bee']
  let k=pool[(n+Math.floor(n/7)*2)%7]
  if(r.last==='river'&&k==='river')k='log'
  let w=Math.round(speed(x)*(.62+.02*l)),pad=15-l
@@ -128,7 +130,7 @@ if(mode==='play'){
  else if(o.y)txt('💗',x,o.y+4,13)
  else obstacle(o,x)}
  g.globalAlpha=r.shield>0&&sin(t*20)>0?.52:1;cat(64,r.y,1,mode==='over',mode==='play'&&r.ground,r.shield>1.55);g.globalAlpha=1
- bar('♥'.repeat(r.hp)+'♡'.repeat(3-r.hp),'🍓 '+(r.fruit%100)+'/100',stages[level(r.d)]+(r.d>=8000?' +':''),Math.floor(r.d/10)+' m','Score '+r.score)
+ bar('♥'.repeat(r.hp)+'♡'.repeat(3-r.hp),'🍓 '+(r.fruit%100)+'/100',stages[level(r.d)],Math.floor(r.d/10)+' m','Score '+r.score)
  if(mode==='over'){sky();land(0,400);cat(58,142,1.6,true)}
  if(mode==='over'||mode==='pause'){R(64,39,272,67,ink);R(66,41,268,63,'#fff2eb');txt(mode==='over'?'Oops! Kitty needs a little nap.':'Paused',200,66,12);txt('Score '+r.score+'   Best '+p.best+'   Berries '+r.fruit,200,88,10)}
 }
