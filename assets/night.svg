@@ -144,4 +144,4 @@
 .night #dial{filter:brightness(.79)}
 @keyframes peek{0%,58%,100%{transform:translateY(26px)}67%,90%{transform:translateY(0)}76%{transform:translateY(2px)}}
 @media(prefers-reduced-motion:no-preference){.bird{animation:peek 5s steps(7) infinite}}
-</style></svg>
+</style><style>@keyframes love{0%,100%{opacity:0;transform:translateY(1px)}25%,68%{opacity:1}95%{opacity:0;transform:translateY(-20px)}}@media(prefers-reduced-motion:no-preference){.love{animation:love 2.6s ease-out infinite}}</style><g transform="translate(584 171)"><path class="love" style="animation-delay:-0.0s" d="M0 0h3v2h2v-2h3v4H6v2H5v1H3V6H2V4H0Z" fill="#ff9bbc" stroke="#aa416d" stroke-width=".5"/></g><g transform="translate(594 159)"><path class="love" style="animation-delay:-0.7s" d="M0 0h3v2h2v-2h3v4H6v2H5v1H3V6H2V4H0Z" fill="#ff9bbc" stroke="#aa416d" stroke-width=".5"/></g><g transform="translate(606 177)"><path class="love" style="animation-delay:-1.4s" d="M0 0h3v2h2v-2h3v4H6v2H5v1H3V6H2V4H0Z" fill="#ff9bbc" stroke="#aa416d" stroke-width=".5"/></g></svg>
