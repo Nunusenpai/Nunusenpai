@@ -28,36 +28,9 @@ I enjoy building web apps and ML tools. I’m interested in AI engineering and t
 
 ## 🎀 Nunu’s Little Arcade
 
-### 🥛 Feed the Kitten
+### Closer look at this cutie
 
 <img src="assets/kitten-treat.svg" width="100%" alt="Kitty on her pink cushion with a bowl of milk and a steaming mug">
-
-Kitty hid her favourite toy. Where will you look?
-
-<details>
-<summary>☕ Behind the mug</summary>
-
-Just a little pink thread… it leads towards the cushion.
-
-</details>
-
-<details>
-<summary>🐾 Under her cushion</summary>
-
-🧶 You found the yarn! Kitty catches it between her paws and starts to purr.
-
-<img src="assets/kitten.svg" width="130" alt="Happy kitten wagging her tail">
-
-</details>
-
-<details>
-<summary>🌷 Beside the vase</summary>
-
-A fallen petal! Try somewhere softer.
-
-</details>
-
-[▶ Play Feed the Kitten with touch controls](https://nunusenpai.github.io/Nunusenpai/#kitten)
 
 ### 🎀 Nunu’s Adventure
 
@@ -92,5 +65,7 @@ The pad tips and Kitty dips a paw in the water. Try waiting a moment.
 </details>
 
 </details>
+
+Start with three lives. Collect 100 strawberries or pick up a heart to restore one life. The trail gets faster from Easy to Hardest.
 
 [▶ Play Nunu’s Adventure with keyboard or touch controls](https://nunusenpai.github.io/Nunusenpai/#adventure)
