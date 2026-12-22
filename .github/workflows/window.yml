@@ -3,6 +3,7 @@ name: London window
 on:
   workflow_dispatch:
   schedule:
+    - cron: '0 5,6,17,18 * * *'
     - cron: '3 6,7,18,19 * * *'
 
 permissions:
@@ -18,8 +19,12 @@ jobs:
           scene=night
           if [ "$hour" -ge 7 ] && [ "$hour" -lt 19 ]; then scene=day; fi
           sed -i -E "s/(day|night)\.svg/$scene.svg/g" README.md
+          preview=night
+          if [ "$hour" -ge 6 ] && [ "$hour" -lt 18 ]; then preview=day; fi
+          sed -i -E "1s/^(<svg id=\"room\" class=\")(day|night)\"/\1$preview\"/" assets/willow-trip.svg
           git diff --quiet && exit 0
           git config user.name github-actions[bot]
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "London window · $scene"
+          git commit -am "London window · $scene · Adventure $preview"
           git push
+
