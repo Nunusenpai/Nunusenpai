@@ -28,22 +28,69 @@ I enjoy building web apps and ML tools. I’m interested in AI engineering and t
 
 ## 🎀 Nunu’s Little Arcade
 
-Tap a scene to play as a guest. Share your best scores on [GitHub](https://github.com/Nunusenpai/Nunusenpai/issues/1) if you’d like to join the leaderboard.
+### 🥛 Feed the Kitten
 
-### [🌷 Contribution Chase · Play ▶](https://nunusenpai.github.io/Nunusenpai/#chase)
+<img src="assets/kitten-treat.svg" width="100%" alt="Kitty on her pink cushion with a bowl of milk and a steaming mug">
 
-<a href="https://nunusenpai.github.io/Nunusenpai/#chase"><img src="assets/garden-chase.svg" width="480" alt="Play 🌷 Contribution Chase"></a>
+Kitty hid her favourite toy. Where will you look?
 
-Collect every pink square as fast as you can.
+<details>
+<summary>☕ Behind the mug</summary>
 
-### [🥛 Feed the Kitten · Play ▶](https://nunusenpai.github.io/Nunusenpai/#kitten)
+Just a little pink thread… it leads towards the cushion.
 
-<a href="https://nunusenpai.github.io/Nunusenpai/#kitten"><img src="assets/kitten-treat.svg" width="480" alt="Play 🥛 Feed the Kitten"></a>
+</details>
 
-Pet her, play with her or spend your berries and coins on treats.
+<details>
+<summary>🐾 Under her cushion</summary>
 
-### [🎀 Nunu’s Adventure · Play ▶](https://nunusenpai.github.io/Nunusenpai/#adventure)
+🧶 You found the yarn! Kitty catches it between her paws and starts to purr.
 
-<a href="https://nunusenpai.github.io/Nunusenpai/#adventure"><img src="assets/willow-trip.svg" width="480" alt="Play 🎀 Nunu’s Adventure"></a>
+<img src="assets/kitten.svg" width="130" alt="Happy kitten wagging her tail">
 
-Jump across the stream with three lives or take it easy in Cosy mode.
+</details>
+
+<details>
+<summary>🌷 Beside the vase</summary>
+
+A fallen petal! Try somewhere softer.
+
+</details>
+
+[▶ Play Feed the Kitten with touch controls](https://nunusenpai.github.io/Nunusenpai/#kitten)
+
+### 🎀 Nunu’s Adventure
+
+<img src="assets/willow-trip.svg" width="100%" alt="Kitty crossing the stream beneath the willow in the moonlight">
+
+Can you get Kitty to the cottage with dry paws?
+
+<details>
+<summary>🌊 Jump straight across</summary>
+
+Splash! The far bank is out of reach. Look for a halfway point.
+
+</details>
+
+<details>
+<summary>🪷 Hop onto the lily pad</summary>
+
+The pad wobbles. What next?
+
+<details>
+<summary>Wait for the water to settle</summary>
+
+🏡 One gentle leap and Kitty lands on the cottage doorstep. You found three strawberries! 🍓🍓🍓
+
+</details>
+
+<details>
+<summary>Leap right away</summary>
+
+The pad tips and Kitty dips a paw in the water. Try waiting a moment.
+
+</details>
+
+</details>
+
+[▶ Play Nunu’s Adventure with keyboard or touch controls](https://nunusenpai.github.io/Nunusenpai/#adventure)
