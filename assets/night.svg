@@ -63,12 +63,12 @@
 <style>
 @media(prefers-reduced-motion:no-preference){
 #forepaw{animation:groom 6s ease-in-out infinite;transform-origin:645px 234px}
-#lick{animation:licking 6s ease-in-out infinite;transform-origin:624px 236px}
+#lick{animation:licking 6s ease-in-out infinite;transform-origin:624px 240px}
 #curl{animation:sway 4.8s ease-in-out infinite;transform-origin:707px 239px}
 }
 #lick{transform:scaleY(0)}
-@keyframes groom{0%,56%,92%,100%{transform:rotate(0deg)}68%,80%{transform:rotate(29deg)}74%{transform:rotate(30deg)}}
-@keyframes licking{0%,68%,73%,75%,80%,100%{transform:scaleY(0)}71%,78%{transform:scaleY(1)}}
+@keyframes groom{0%,56%,92%,100%{transform:rotate(0deg)}68%,80%{transform:rotate(19deg)}74%{transform:rotate(20deg)}}
+@keyframes licking{0%,68%,73%,75%,80%,100%{transform:scale(.42,0)}71%,78%{transform:scale(1)}}
 @keyframes sway{0%,38%,100%{transform:rotate(0deg)}62%{transform:rotate(2deg)}84%{transform:rotate(.6deg)}}
 </style>
 <defs><clipPath id="tipCut"><path d="M642 254Q642 243 651 237Q656 235 670 239Q693 247 704 230L711 240Q704 259 679 262L651 261Z"/></clipPath></defs>
@@ -90,7 +90,7 @@
 <path stroke="#aa6264" fill="none" d="M635 253Q634 251 635 249M639 254Q638 252 639 250"/>
 </g>
 <g id="curl"><g clip-path="url(#tipCut)"><use xlink:href="#base"/></g></g>
-<path id="lick" fill="#dc6684" stroke="#88334e" stroke-width=".8" d="M623 240Q625 241 627 239L627 242Q626 245 624 243Z"/>
+<path id="lick" fill="#ff91a6" stroke="#b74665" stroke-width=".55" d="M622.1 241.2Q623 241 623.7 239.7Q624.8 241 626 241L627 243.2Q627.3 245.1 624.5 245.1Q622.8 245.1 622.5 243.4Z"/>
 <g id="mouth" transform="rotate(-10 624 238)">
 <path fill="#722a48" d="M619 233h10v2h2v8h-2v3h-9v-2h-3v-9h2Z"/><path fill="#ff89a3" d="M620 241h8v4h-8Z"/></g>
 
