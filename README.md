@@ -36,10 +36,7 @@ I enjoy building web apps and ML tools. I’m interested in AI engineering and t
 
 <a href="https://nunusenpai.github.io/Nunusenpai/#adventure"><img src="assets/willow-trip.svg" width="100%" alt="Play Nunu’s Adventure — Kitty crossing the stream beneath the willow"></a>
 
-🐈 Can you get Kitty to the cottage with dry paws? 🛖
-
-
-🍄 Tap Space for a short hop or hold it for a high jump. On mobile, press and hold the game screen. Aim for the lily pad, then jump again to reach the far bank.
+🍄 Can you get Kitty to the cottage with dry paws? 🍄
 
 🍓 Collect 100 strawberries or pick up a heart to restore one life, up to three. The trail gets faster and the lily pads get smaller as you go.
 
