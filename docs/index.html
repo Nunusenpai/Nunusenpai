@@ -1,16 +1,15 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nunu’s Little Arcade</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nunu’s Adventure</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background-color:#ffeef2;background-image:linear-gradient(90deg,#ed99aa15 50%,transparent 50%),linear-gradient(#ed99aa15 50%,transparent 50%);background-size:36px 36px;color:#552f49;font:16px/1.5 system-ui,sans-serif}main{width:min(94%,890px);margin:3vh auto}header,nav,footer,#tools,#hud{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font:bold clamp(24px,5vw,40px) Georgia;margin:10px 0 18px;letter-spacing:-1px}a{color:#783453;font-weight:bold}button,#wallet{font:bold 14px/1.3 system-ui;color:inherit;background:#fffaf6;border:2px solid #713c58;border-radius:12px;padding:9px 14px;box-shadow:0 3px #713c58;cursor:pointer;touch-action:manipulation}button:hover,button:focus-visible{background:#ffdee8}button:active{transform:translateY(2px);box-shadow:none}#wallet{cursor:default;background:#fff6da}nav{margin-bottom:14px}nav button{flex:1;padding:12px 4px}button[aria-pressed=true],.primary{background:#ffacd0}section{padding:12px;border-radius:20px;background:#fffaf4;border:2px solid #713c58;box-shadow:0 6px #bd7794}#hud{font:bold 15px monospace;padding:4px 5px 12px}canvas{display:block;width:100%;image-rendering:pixelated;background:#ffdcdd;border-radius:10px;touch-action:manipulation;cursor:pointer}#tools{justify-content:center;margin:16px 0 9px}#tools button:nth-child(even){background:#c4efe0}#tip,#message{text-align:center;margin:10px auto 0;font-size:14px}#message{font-weight:bold;color:#98385a}#message:empty{display:none}footer{margin:20px 4px;font-size:13px}@media(max-width:600px){main{margin:10px auto}section{padding:6px}#hud{font-size:12px}button,#wallet,nav button{font-size:12px;padding:8px}h1{margin-bottom:4px}header{margin-bottom:12px}#tip{font-size:13px}#tools{gap:7px}footer{justify-content:center}}
 </style>
-<main><header><h1>Nunu’s Little Arcade</h1><div id="wallet"></div></header>
-<nav><button data-page="kitten">Feed the Kitten</button><button data-page="adventure">Nunu’s Adventure</button></nav>
+<main><header><h1>Nunu’s Adventure</h1><div id="wallet"></div></header>
 <section><div id="hud"></div><canvas width="800" height="380" aria-label="Animated kitten game" tabindex="0"></canvas><div id="tools"></div><div id="message" role="status"></div><p id="tip"></p></section>
 <footer><a href="https://github.com/Nunusenpai">♡ Nunu’s GitHub</a><span id="storage">Progress saved in this browser</span><button id="light"></button><button id="sound">Sound off</button></footer></main>
 <script>
 const $=id=>document.getElementById(id),cv=document.querySelector('canvas'),g=cv.getContext('2d'),tools=$('tools'),tip=$('tip'),msg=$('message'),ink='#572e4c',cream='#fff0d8',pink='#fa80ac',pal=['#f1dfe6','#ffa8c7','#f579ae','#df4086','#9b155d']
-let p={berries:0,coins:0,best:0,cosy:0,food:65,joy:64,energy:82,bow:0,owned:[0],stamp:Date.now()},night=false,sound=false,audio,t=0,page,mode,run,petUntil=0,action='',held=''
+let p={best:0,bow:0},night=false,sound=false,audio,t=0,mode,run
 try{Object.assign(p,JSON.parse(localStorage.getItem('nunu-arcade-v1')))}catch{}
-function save(){try{localStorage.setItem('nunu-arcade-v1',JSON.stringify(p))}catch{$('storage').textContent='Progress lasts for this visit'}$('wallet').textContent='🍓 '+p.berries+'   ·   🪙 '+p.coins}
+function save(){try{localStorage.setItem('nunu-arcade-v1',JSON.stringify(p))}catch{$('storage').textContent='Progress lasts for this visit'}$('wallet').textContent='Best · '+p.best}
 function beep(h=600,l=.12,end=h*1.5){if(!sound)return;audio??=new AudioContext();let o=audio.createOscillator(),a=audio.createGain(),now=audio.currentTime;o.frequency.value=h;o.frequency.exponentialRampToValueAtTime(end,now+l);a.gain.value=.055;a.gain.exponentialRampToValueAtTime(.001,now+l);o.connect(a).connect(audio.destination);o.start();o.stop(now+l)}
 $('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Sound on':'Sound off';beep()}
 function lights(){ $('light').textContent=night?'☀ Day':'☾ Night'}
@@ -55,12 +54,15 @@ function sky(d=0){
 function btn(label,fn,primary=false,parent=tools){let b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.onclick=()=>{b.blur();fn()};parent.append(b);return b}
 function bar(...items){let s=items.map(x=>'<span>'+x+'</span>').join('');if($('hud').innerHTML!==s)$('hud').innerHTML=s}
 function clean(){tools.replaceChildren();msg.textContent='';held=''}
-function menu(){save();clean();mode='menu';run=null;bar('♡ Willow Creek','Best '+p.best,'Cosy best '+p.cosy);btn('♥ Adventure · 3 lives',()=>begin(false),true);btn('☁ Cosy · unlimited',()=>begin(true));tip.textContent='Jump with Space, ↑ or a tap. Avoid thorns, snails, mushrooms, bees, logs and gaps. Jump at the arrow, then jump again from the lily pad.'}
-function begin(cosy){clean();mode='play';run={cosy,hp:3,d:0,y:143,v:0,ground:true,shield:0,fruit:0,score:0,bonus:0,objects:[],next:170,index:0,buffer:0,coyote:0};playTools();beep()}
-function playTools(){clean();btn('Jump ↑',jump,true);btn('Pause',pause);tip.textContent='Tap the scene or press Space to jump. Every 10 berries restores a heart. Hearts and milk heal too. Jump at the river arrow, then again on the lily pad. P pauses.'}
+const stages=['Easy','Medium','Hard','Harder','Hardest']
+function level(d){return Math.min(4,Math.floor(d/1200))}
+function speed(d){return Math.min(142,80+d*62/4800)}
+function menu(){save();clean();mode='menu';run=null;bar('♥♥♥','Willow Creek','Easy → Hardest');btn('Start adventure',begin,true);tip.textContent='Start with three lives. Collect 100 strawberries or a pink heart to restore one life, up to three. The course gets faster every step of the way.'}
+function begin(){clean();mode='play';run={hp:3,d:0,y:143,v:0,ground:true,shield:0,fruit:0,score:0,bonus:0,objects:[],next:170,index:0,buffer:0,coyote:0};playTools();beep()}
+function playTools(){clean();btn('Jump ↑',jump,true);btn('Pause',pause);tip.textContent='Tap or press Space to jump. At the river, jump at the arrow and again from the lily pad. 100 strawberries or a heart restores one life. P pauses.'}
 function pause(){if(mode==='play'){mode='pause';clean();btn('Resume',pause,true);btn('Go Home',menu)}else if(mode==='pause'){mode='play';playTools()}}
 function jump(){if(mode==='play')run.buffer=.14}
-function over(){mode='over';clean();btn('Try Again',()=>begin(run.cosy),true);btn('Go Home',menu);tip.textContent='Your treats are safe. Visit Feed the Kitten to use them.';beep(270,.4,90)}
+function over(){mode='over';clean();btn('Try Again',begin,true);btn('Go Home',menu);tip.textContent='Take a little nap, then try again.';beep(270,.4,90)}
 function land(x,w){R(x,143,w,47,'#ad6872');R(x,146,w,41,'#d89380');R(x,143,w,8,'#629268');R(x,142,w,5,'#aede82')
 for(let i=4;i<w-3;i+=9){R(x+i,150+i%25,4,2,'#f2b191');R(x+i,142-i%4,2,4,'#aede82');if(i%5===0){R(x+i,137,1,6,'#5b995d');R(x+i-1,136,4,3,cream);R(x+i,137,2,1,'#ffb651')}}}
 function obstacle(o,x){
@@ -74,26 +76,31 @@ if(k==='bee'){let y=129+sin(t*5)*3;O(x,y-5,5,3+sin(t*30)*2,'white');O(x,y,9,6,'#
 function game(dt){
 let r=run
 if(mode==='play'){
- r.d+=dt*Math.min(115,79+r.d/500);r.shield=Math.max(0,r.shield-dt)
+ r.d+=dt*speed(r.d);r.shield=Math.max(0,r.shield-dt)
  while(r.next<r.d+460){
- let n=r.index++,k=['snail','thorns','river','mushroom','log','hole','bee'][n%7],x=r.next
- r.objects.push({x,k},{x:x-51,k:'berry',y:133},{x,k:'berry',y:96},{x:x+53,k:n%6===4?'milk':n%6===2?'heart':n%3===1?'cake':'berry',y:132})
- r.next+=k==='river'?208:160+(n*31%34)}
+ let n=r.index++,x=r.next,l=level(x),pool=['snail','thorns','river','mushroom','log','hole','bee']
+ let k=pool[(n+Math.floor(n/7)*2)%7]
+ if(r.last==='river'&&k==='river')k='log'
+ let after=k==='river'?65:54
+ r.objects.push({x,k},{x:x-55,k:'berry',y:133},{x,k:'berry',y:k==='river'?132:96},{x:x+after,k:n%18===9?'heart':'berry',y:k==='river'?97:132})
+ r.next+=Math.max(188-10*l+(n*17%25),speed(x+220)*1.12+8)+(k==='river'?60:0)+(pool[(n+1+Math.floor((n+1)/7)*2)%7]==='river'?22:0)
+ r.last=k}
  r.objects=r.objects.filter(o=>o.x>r.d-110&&!o.got)
  r.coyote=r.ground?.09:r.coyote-dt
- if(r.buffer>0&&r.coyote>0){r.v=r.objects.some(o=>o.k==='river'&&o.x-r.d>30&&o.x-r.d<97)?-Math.min(196,230*(r.objects.find(o=>o.k==='river'&&o.x-r.d>30).x-r.d)/Math.min(115,79+r.d/500)+4):-222;r.ground=false;r.coyote=0;r.buffer=0;beep(360,.11,690)}
+ if(r.buffer>0&&r.coyote>0){r.v=r.objects.some(o=>o.k==='river'&&o.x-r.d>30&&o.x-r.d<97)?-Math.min(196,230*(r.objects.find(o=>o.k==='river'&&o.x-r.d>30).x-r.d)/speed(r.d)+4):-222;r.ground=false;r.coyote=0;r.buffer=0;beep(360,.11,690)}
  r.buffer-=dt;r.v+=455*dt;r.y+=r.v*dt
  let floor=true,hurt=false
  for(let o of r.objects){let dx=Math.abs(o.x-r.d)
  if(o.k==='river'||o.k==='hole'){if(o.k==='river'?dx<48&&dx>13:dx<23)floor=false;continue}
- if(o.y){if(dx<14&&Math.abs(r.y-8-o.y)<16){o.got=true;let food=o.k==='berry'||o.k==='cake'
- if(food){let b=o.k==='cake'?3:1;r.fruit+=b;p.berries+=b;p.progress=(p.progress||0)+b;p.coins+=Math.floor(p.progress/3);p.progress%=3;r.bonus+=b*10;if(r.fruit%10<b)r.hp=Math.min(3,r.hp+1)}
- else{r.hp=Math.min(3,r.hp+1);r.bonus+=20}beep(760);save()}continue}
+ if(o.y){if(dx<14&&Math.abs(r.y-8-o.y)<16){o.got=true;let heal=o.k==='heart'
+ if(!heal){r.fruit++;r.bonus+=10;heal=r.fruit%100===0}else r.bonus+=20
+ if(heal)r.hp=Math.min(3,r.hp+1)
+ beep(760);save()}continue}
  if(dx<16&&r.y>(o.k==='bee'?121:o.k==='log'?126:130))hurt=true}
  if(r.y>=143&&floor&&r.v>=0&&r.y<156){r.y=143;r.ground=true;r.v=0}else r.ground=false
  if(r.y>155){hurt=true;r.y=143;r.v=-165;r.ground=false}
- r.score=Math.floor(r.d/5)+r.bonus;let key=r.cosy?'cosy':'best';if(r.score>p[key])p[key]=r.score
- if(hurt&&!r.shield){r.shield=2;if(!r.cosy)r.hp--;beep(300,.2,120);save();if(!r.hp)over()}
+ r.score=Math.floor(r.d/5)+r.bonus;if(r.score>p.best)p.best=r.score
+ if(hurt&&!r.shield){r.shield=2;r.hp--;beep(300,.2,120);save();if(!r.hp)over()}
  }
  sky(r.d);let end=-Math.ceil(r.d%180)-180
  for(let o of r.objects)if(o.k==='river'||o.k==='hole'){let x=o.x-r.d+64,w=o.k==='river'?48:23
@@ -103,48 +110,21 @@ if(mode==='play'){
  if(end<400)land(end,400-end)
  for(let o of r.objects){let x=o.x-r.d+64;if(o.got)continue
  if(o.k==='berry')berry(x,o.y)
- else if(o.y)txt({milk:'🥛',heart:'💗',cake:'🍰'}[o.k],x,o.y+4,13)
+ else if(o.y)txt('💗',x,o.y+4,13)
  else obstacle(o,x)}
  g.globalAlpha=r.shield>0&&sin(t*20)>0?.52:1;cat(64,r.y,1,mode==='over',mode==='play'&&r.ground,r.shield>1.55);g.globalAlpha=1
- bar(r.cosy?'♡ Unlimited':'♥'.repeat(r.hp)+'♡'.repeat(3-r.hp),'🍓 '+r.fruit,Math.floor(r.d/10)+' m','Score '+r.score)
+ bar('♥'.repeat(r.hp)+'♡'.repeat(3-r.hp),'🍓 '+(r.fruit%100)+'/100',stages[level(r.d)],Math.floor(r.d/10)+' m','Score '+r.score)
  if(mode==='over'){sky();land(0,400);cat(58,142,1.6,true)}
- if(mode==='over'||mode==='pause'){R(64,39,272,67,ink);R(66,41,268,63,'#fff2eb');txt(mode==='over'?'Oops! Kitty needs a little nap.':'Paused',200,66,12);txt('Score '+r.score+'   Best '+p[r.cosy?'cosy':'best']+'   Berries '+r.fruit,200,88,10)}
+ if(mode==='over'||mode==='pause'){R(64,39,272,67,ink);R(66,41,268,63,'#fff2eb');txt(mode==='over'?'Oops! Kitty needs a little nap.':'Paused',200,66,12);txt('Score '+r.score+'   Best '+p.best+'   Berries '+r.fruit,200,88,10)}
 }
-function pet(a){
- let cost={Milk:[2,0],Fish:[0,2],Strawberry:[1,0],Yarn:[0,1],Butterfly:[0,0],Pet:[0,0],Nap:[0,0]}[a]
- if(p.berries<cost[0]||p.coins<cost[1]){msg.textContent='Collect berries in Adventure. Every three berries earn a coin.';return}
- if(['Yarn','Butterfly'].includes(a)&&p.energy<10){msg.textContent='Kitty needs a nap first.';return}
- p.berries-=cost[0];p.coins-=cost[1];action=a;petUntil=t+(a==='Nap'?5:2.5)
- if(['Yarn','Butterfly'].includes(a)){p.energy-=10;p.joy+=20;p.food-=4}
- else if(a==='Pet')p.joy+=8
- else if(a==='Nap')p.energy+=35
- else{p.food+=a==='Strawberry'?12:28;p.joy+=4}
- for(let k of ['joy','energy','food'])p[k]=Math.max(0,Math.min(100,p[k]))
- msg.textContent={Pet:'Prrrr… ♡',Nap:'A cosy little nap…',Yarn:'Pounce!',Butterfly:'Catch it, kitty!'}[a]||'Yum! ♡';if(a==='Pet'){beep(65,.65,48)}else beep();save()}
-function care(){clean();mode='care';action='';petUntil=0
- for(let [a,label] of Object.entries({Pet:'♡ Pet',Strawberry:'Strawberry · 1 🍓',Milk:'Milk · 2 🍓',Fish:'Fish · 2 🪙',Yarn:'Yarn · 1 🪙',Butterfly:'Butterfly',Nap:'Nap'}))btn(label,()=>pet(a))
- btn('🎀 Bows',closet,true);tip.textContent='Tap your kitten to pet her. Collect berries in Adventure for treats. Every three berries earn a coin for toys and bows.'}
-function closet(){clean();['Rose','Mint','Lilac','Honey'].forEach((name,i)=>btn(name+(p.bow===i?' ✓':p.owned.includes(i)?'':' · 5 🪙'),()=>{if(!p.owned.includes(i)){if(p.coins<5){msg.textContent='Earn five coins in Adventure.';return}p.coins-=5;p.owned.push(i)}p.bow=i;save();closet()},p.bow===i));btn(p.hasBell?(p.bell?'Remove bell':'Wear bell'):'Bell · 3 🪙',()=>{if(!p.hasBell){if(p.coins<3){msg.textContent='Earn three coins in Adventure.';return}p.coins-=3;p.hasBell=true}p.bell=!p.bell;save();closet()});btn('Back',care)}
-function lounge(){
- R(0,0,400,190,'#ffdae5');if(room().naturalWidth)g.drawImage(room(),458,127,342,162,0,0,400,190)
- let a=t<petUntil?action:'',play=['Yarn','Butterfly'].includes(a)
- if(a==='Nap')txt('z Z z',219,52,15,'#71345e')
- else if(a==='Pet')txt('♥  ♥  ♥',218,56+sin(t*4)*5,16,'#da2760')
- else if(play){cat(126+sin(t*5)*23,157-Math.abs(sin(t*5))*21,2.1,false,true);txt(a==='Yarn'?'🧶':'🦋',159+sin(t*5)*31,111+sin(t*7)*21,20)}
- else if(a){O(151,164,26,6,'#9c526c');O(151,157,24,10,'#ff9cbd');O(151,154,23,6,'#fff3ce');txt(a==='Fish'?'🐟':a==='Milk'?'🥛':'🍓',151,153,19)}
- else if(p.bell||p.bow)cat(141,158,2.2)
- bar('Fullness '+p.food+'%','Happiness '+p.joy+'%','Energy '+p.energy+'%')}
-function go(k){if(run)save();held='';page=k;location.hash=k;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===k));({adventure:menu,kitten:care})[k]()}
-function route(){let k=location.hash.slice(1);if(!['adventure','kitten'].includes(k))k='kitten';if(k!==page)go(k)}
-onhashchange=route;document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{b.blur();if(page!==b.dataset.page)go(b.dataset.page)})
-cv.onclick=()=>{if(page==='kitten')pet('Pet');else if(mode==='play')jump();else if(mode==='menu')begin(false)}
-onkeydown=e=>{if(e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;if(page==='adventure'&&!e.repeat){if([' ','ArrowUp','w'].includes(e.key)){e.preventDefault();if(mode==='menu')begin(false);else jump()}if(e.key==='p'||e.key==='Escape')pause()}}
-onblur=()=>{held='';if(mode==='play')pause();save()};onpagehide=save
+cv.onclick=()=>{if(mode==='play')jump();else if(mode==='menu')begin()}
+onkeydown=e=>{if(e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;if(!e.repeat){if([' ','ArrowUp','w'].includes(e.key)){e.preventDefault();if(mode==='menu')begin();else jump()}if(e.key==='p'||e.key==='Escape')pause()}}
+onblur=()=>{if(mode==='play')pause();save()};onpagehide=save
 let prev=performance.now()
 function frame(ms){let dt=Math.min(.04,(ms-prev)/1000);prev=ms;t+=dt
- if(mode==='menu'){sky(t*9);land(0,400);cat(112,142,2,false,true);berry(174,122+sin(t*3)*3,2);berry(218,115+sin(t*3)*3,2);berry(262,122+sin(t*3)*3,2);txt('Choose your adventure',200,177,12,'#4e2942')}
- else if(page==='adventure')game(dt);else lounge()
+ if(mode==='menu'){sky(t*9);land(0,400);cat(112,142,2,false,true);berry(174,122+sin(t*3)*3,2);berry(218,115+sin(t*3)*3,2);berry(262,122+sin(t*3)*3,2);txt('Tap to start',200,177,12,'#4e2942')}
+ else game(dt)
  requestAnimationFrame(frame)}
 
-route();requestAnimationFrame(frame)
+menu();requestAnimationFrame(frame)
 </script></html>
