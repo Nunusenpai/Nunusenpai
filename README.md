@@ -34,7 +34,7 @@ I enjoy building web apps and ML tools. I’m interested in AI engineering and t
 
 ### 🎀 Nunu’s Adventure
 
-<img src="assets/willow-trip.svg" width="100%" alt="Kitty crossing the stream beneath the willow in the moonlight">
+<a href="https://nunusenpai.github.io/Nunusenpai/#adventure"><img src="assets/willow-trip.svg" width="100%" alt="Play Nunu’s Adventure — Kitty crossing the stream beneath the willow"></a>
 
 Can you get Kitty to the cottage with dry paws?
 
