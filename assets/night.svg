@@ -57,7 +57,7 @@
 <path fill="#da526b" d="M15 -8Q21 -9 17 1Q14 5 15 -8M9 -6Q6 1 10 -2Z"/>
 <ellipse cx="12.8" cy="-6.7" rx="2.2" ry="2.8" fill="#fff9ea"/>
 <circle cx="13" cy="-7" r="1.2" fill="#31223c"/><circle cx="4.7" cy="-11.6" r="1.35" fill="#302539"/><circle cx="9" cy="-8" r="1" fill="#ed7394"/>
-</g></g>
+</g><g aria-label="Hello Sausage" transform="translate(-16.0 13.65) scale(0.41830065359477125 .55)" fill="none" stroke="#452238" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"><title>Hello Sausage</title><path transform="translate(0 -2.0)" d="M1 0V9M6 0V9M1 5L6 4"/><path transform="translate(8 -1.17)" d="M1 7Q6 6 4 4Q1 3 1 7Q1 11 5 8"/><path transform="translate(14 -0.69)" d="M2 0Q0 10 3 9"/><path transform="translate(17.5 -0.47)" d="M2 0Q0 10 3 9"/><path transform="translate(21.0 -0.29)" d="M3 4C0 4 0 10 3 9C6 9 6 4 3 4Z"/><path transform="translate(31.0 -0.02)" d="M6 2C5 -1 0 0 1 3C2 5 7 4 6 7Q5 11 1 8"/><path transform="translate(39.0 -0.04)" d="M5 5C1 1 -1 10 3 9Q5 9 5 4Q5 9 6 9"/><path transform="translate(45.5 -0.23)" d="M1 4Q0 10 3 9Q5 9 5 4Q5 9 6 9"/><path transform="translate(52.0 -0.56)" d="M4 5C2 2 -1 6 3 7Q6 10 1 9"/><path transform="translate(57.5 -0.96)" d="M5 5C1 1 -1 10 3 9Q5 9 5 4Q5 9 6 9"/><path transform="translate(64.0 -1.56)" d="M5 5C1 1 -1 10 3 9Q5 9 5 4V11Q5 15 1 12"/><path transform="translate(70.5 -2.3)" d="M1 7Q6 6 4 4Q1 3 1 7Q1 11 5 8"/></g></g>
 <style>
 @media(prefers-reduced-motion:no-preference){
 #forepaw{animation:groom 6s ease-in-out infinite;transform-origin:645px 234px}
