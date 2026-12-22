@@ -66,6 +66,8 @@ The pad tips and Kitty dips a paw in the water. Try waiting a moment.
 
 </details>
 
-Start with three lives. Collect 100 strawberries or pick up a heart to restore one life. The trail gets faster from Easy to Hardest.
+Tap Space for a short hop or hold it for a high jump. On mobile, press and hold the game screen. Aim for the lily pad, then jump again to reach the far bank.
+
+Start with three lives. Collect 300 strawberries or pick up a heart to restore one life, up to three. The trail gets faster and the lily pads get smaller as you go.
 
 [▶ Play Nunu’s Adventure with keyboard or touch controls](https://nunusenpai.github.io/Nunusenpai/#adventure)
