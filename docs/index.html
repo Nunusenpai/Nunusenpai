@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nunu’s Little Arcade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background-color:#ffeef2;background-image:linear-gradient(90deg,#ed99aa15 50%,transparent 50%),linear-gradient(#ed99aa15 50%,transparent 50%);background-size:36px 36px;color:#552f49;font:16px/1.5 system-ui,sans-serif}main{width:min(94%,890px);margin:3vh auto}header,nav,footer,#tools,#hud{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font:bold clamp(24px,5vw,40px) Georgia;margin:10px 0 18px;letter-spacing:-1px}a{color:#783453;font-weight:bold}button,#wallet{font:bold 14px/1.3 system-ui;color:inherit;background:#fffaf6;border:2px solid #713c58;border-radius:12px;padding:9px 14px;box-shadow:0 3px #713c58;cursor:pointer;touch-action:manipulation}button:hover,button:focus-visible{background:#ffdee8}button:active{transform:translateY(2px);box-shadow:none}#wallet{cursor:default;background:#fff6da}nav{margin-bottom:14px}nav button{flex:1;padding:12px 4px}button[aria-pressed=true],.primary{background:#ffacd0}section{padding:12px;border-radius:20px;background:#fffaf4;border:2px solid #713c58;box-shadow:0 6px #bd7794}#hud{font:bold 15px monospace;padding:4px 5px 12px}canvas{display:block;width:100%;image-rendering:pixelated;background:#ffdcdd;border-radius:10px;touch-action:manipulation;cursor:pointer}#tools{justify-content:center;margin:16px 0 9px}#tools button:nth-child(even){background:#c4efe0}#tip,#message{text-align:center;margin:10px auto 0;font-size:14px}#message{font-weight:bold;color:#98385a}#message:empty{display:none}footer{margin:20px 4px;font-size:13px}#pad{display:grid;grid-template-columns:repeat(3,48px);gap:5px}#pad button{padding:8px;touch-action:none}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}@media(max-width:600px){main{margin:10px auto}section{padding:6px}#hud{font-size:12px}button,#wallet,nav button{font-size:12px;padding:8px}h1{margin-bottom:4px}header{margin-bottom:12px}#tip{font-size:13px}#tools{gap:7px}footer{justify-content:center}}
+</style>
+<main><header><h1>Nunu’s Little Arcade</h1><div id="wallet"></div></header>
+<nav><button data-page="adventure">Little Adventure</button><button data-page="kitten">Feed the Kitten</button><button data-page="chase">Contribution Chase</button></nav>
+<section><div id="hud"></div><canvas width="400" height="190" aria-label="Animated kitten game" tabindex="0"></canvas><div id="tools"></div><div id="message" role="status"></div><p id="tip"></p></section>
+<footer><a href="https://github.com/Nunusenpai">♡ Nunu’s GitHub</a><span id="storage">Progress saved in this browser</span><button id="light"></button><button id="sound">Sound off</button></footer></main>
+<script>
+const $=id=>document.getElementById(id),cv=document.querySelector('canvas'),g=cv.getContext('2d'),tools=$('tools'),tip=$('tip'),msg=$('message'),ink='#572e4c',cream='#fff0d8',pink='#fa80ac',pal=['#f1dfe6','#ffa8c7','#f579ae','#df4086','#9b155d']
+let p={berries:0,coins:0,best:0,cosy:0,record:0,food:65,joy:64,energy:82,bow:0,owned:[0],stamp:Date.now()},night=false,sound=false,audio,t=0,page,mode,run,petUntil=0,action='',held='',repeat=0,grid='0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000113000000000000000000000000000000000000000000000000000000000000300000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101000000000000010000000000000200344',live=false,board,hero,left,points,won,startTime,finished,steps
+try{Object.assign(p,JSON.parse(localStorage.getItem('nunu-arcade-v1')))}catch{}
+function save(){try{localStorage.setItem('nunu-arcade-v1',JSON.stringify(p))}catch{$('storage').textContent='Progress lasts for this visit'}$('wallet').textContent='🍓 '+p.berries+'   ·   🪙 '+p.coins}
+function beep(h=600,l=.12,end=h*1.5){if(!sound)return;audio??=new AudioContext();let o=audio.createOscillator(),a=audio.createGain(),now=audio.currentTime;o.frequency.value=h;o.frequency.exponentialRampToValueAtTime(end,now+l);a.gain.value=.055;a.gain.exponentialRampToValueAtTime(.001,now+l);o.connect(a).connect(audio.destination);o.start();o.stop(now+l)}
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Sound on':'Sound off';beep()}
+function lights(){ $('light').textContent=night?'☀ Day':'☾ Night'}
+$('light').onclick=()=>{night=!night;lights()};lights();save()
+const round=Math.round,sin=Math.sin,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(round(x),round(y),round(w),round(h))},O=(x,y,w,h,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(round(x),round(y),w,h,0,0,7);g.fill()},txt=(s,x,y,n=10,c=ink)=>{g.fillStyle=c;g.font='bold '+n+'px monospace';g.textAlign='center';g.fillText(s,x,y)},line=(x,y,X,Y,c,w=1)=>{let d=Math.max(Math.abs(X-x),Math.abs(Y-y),1);for(let i=0;i<=d;i++)R(x+(X-x)*i/d,y+(Y-y)*i/d,w,w,c)}
+function sprite(rows,x,y,s,col){rows.forEach((row,j)=>[...row].forEach((k,i)=>{if(col[k])R(x+i*s,y+j*s,s,s,col[k])}))}
+const bows=['#ff91ba','#81ddc2','#c9a2ff','#ffcb54']
+function cat(x,y,s=1,sleep=false,move=false,surprise=false){
+g.save();g.translate(round(x),round(y));g.scale(s,s)
+if(p.bell){R(0,-6,9,2,'#ef5184');O(4,-4,2,2,'#ffca35')}
+let b=bows[p.bow],blink=sleep||t%3.8>3.63,a=move?round(sin(t*16)*1.5):0
+for(let [c,w] of [[ink,5],['#ffb37e',3]]){line(-6,-6,-13,-6,c,w);line(-13,-6,-16,-11+sin(t*4)*2,c,w)}
+let rise=move?Math.abs(a):sleep?round(sin(t*3)*.65):0
+O(-3,-6-rise,10,6,ink);O(-3,-6-rise,9,5,cream);O(-7,-9-rise,4,2,'#ffbd89')
+for(let j of [-7,3,8]){R(j,-5+(j==3?a:-a),5,6,ink);R(j+1,-4+(j==3?a:-a),3,4,cream)}
+g.translate(0,(sleep?3:0)-rise)
+sprite(['##..........##','#f##......##f#','#fpp######ppf#','#ffffffffffff#','#ffffffffffff#','#ffffffffffff#','#ffffffffffff#','#ffffffffffff#','.#ffffffffff#.','..##########..'],-2,-15,1,{'#':ink,f:cream,p:pink})
+for(let i of [1,8]){R(i,-10,2,blink?1:2,ink);R(i+(i==1?-1:2),-11,1,1,ink);R(i,-8,2,1,pink)}
+R(5,-9,1,1,ink);R(4,-8,3,surprise?3:1,surprise?pink:ink)
+sprite(['##...##','#b###b#','#bbfbb#','#b###b#','##...##'],7,-17,1,{'#':ink,b,f:'#fff'})
+g.restore()}
+function berry(x,y,s=1){sprite(['..g.g..','rgggggr','rrrrrrr','rwrwrwr','.rrrrr.','..rwr..','...r...'],x-3*s,y-3*s,s,{r:'#ed3766',w:'#fff7b1',g:'#357953'})}
+function sky(d=0){
+for(let i=0;i<10;i++)R(0,i*19,400,19,night?'hsl(252 37% '+(23+i*4)+'%)':'hsl('+(204+i*14)+' 83% '+(81+i*1.65)+'%)')
+O(307,34,17,17,'#fff5bf');if(night)O(313,30,15,15,'#564577')
+for(let i=0;i<42;i++){let x=(i*137+60000-d*.05%400)%400,y=i*41%73;if(night){R(x,y,1,1,'#fff');if(sin(t*2+i)>.8){R(x-1,y,3,1,cream);R(x,y-1,1,3,cream)}}else if(i%7==0){O(x,y,19,4,'#fff5f2');O(x+6,y-4,9,6,'#fff5f2')}}
+for(let i=0;i<13;i++){let x=(i*51+663-d*.14%663)%663-74;O(x,117,71,34+i*19%32,night?'#514477':'#bda8ce');O(x,122,54,25+i*13%34,night?'#35516b':'#89bbab')}
+R(0,112,400,78,night?'#3b6585':'#76cdd1')
+for(let i=0;i<85;i++)R((i*47+t*9)%420-18,114+i*17%73,3+i%14,1,night?'#78a0b5':'#c2f5e6')
+for(let j=0;j<3;j++){let x=(j*250+750-d*.33%750)%750-140
+O(x+80,111,112,12,night?'#415d66':'#9ecb8b')
+house(x+70,111);tree(x,111)}
+if(night)R(0,0,400,190,'#25164e30')}
+function house(x,y){
+R(x,y-32,47,32,ink);R(x+2,y-30,43,29,'#ffe1bf');R(x+33,y-51,7,19,'#aa6067')
+for(let i=0;i<12;i++){R(x+17-2*i,y-54+i*2,14+i*4,3,ink);R(x+19-2*i,y-54+i*2,10+i*4,2,i%3?'#f484a4':'#ffafba')}
+O(x+16,y-14,8,8,ink);R(x+8,y-14,16,14,ink);O(x+16,y-14,6,6,'#c57c68');R(x+10,y-14,12,13,'#c57c68');R(x+18,y-10,2,2,'#fff590')
+for(let i=0;i<4;i++)R(x+29+i%2*6,y-22+Math.floor(i/2)*7,5,6,night?'#ffde71':'#9f9ec2')
+for(let i=0;i<7;i++)R(x+1+4*i,y-29,4,6,i%2?cream:pink)}
+function tree(x,y){
+line(x,y-9,x+9,y-62,'#835269',10);line(x+4,y-39,x+36,y-69,'#835269',6)
+for(let i=0;i<18;i++){let X=x-31+i*4,Y=y-68+round(13*Math.cos(i*.36)),n=11+i*7%14
+O(X,Y,12,13,'#da719f');O(X,Y-4,11,11,i%3?'#ffabc5':'#ffcad3')
+for(let k=0;k<n;k++){let a=X+sin(t*1.35-i*.18-k*.05)*k*.26;R(a,Y+2*k,4,4,'#d8689c');R(a+1,Y+2*k,2,3,k%3?'#ff9cbd':'#ffd2d8')}}}
+function btn(label,fn,primary=false,parent=tools){let b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.onclick=()=>{b.blur();fn()};parent.append(b);return b}
+function bar(...items){let s=items.map(x=>'<span>'+x+'</span>').join('');if($('hud').innerHTML!==s)$('hud').innerHTML=s}
+function clean(){tools.replaceChildren();msg.textContent='';held=''}
+function menu(){clean();mode='menu';run=null;bar('♡ Willow Creek','Best '+p.best,'Cosy best '+p.cosy);btn('♥ Adventure · 3 lives',()=>begin(false),true);btn('☁ Cosy · unlimited',()=>begin(true));tip.textContent='Jump with Space, ↑ or a tap. Avoid thorns, snails, mushrooms, bees, logs and gaps. Jump at the arrow, then jump again from the lily pad.'}
+function begin(cosy){clean();mode='play';run={cosy,hp:3,d:0,y:143,v:0,ground:true,shield:0,fruit:0,score:0,bonus:0,objects:[],next:170,index:0,buffer:0,coyote:0};playTools();beep()}
+function playTools(){clean();btn('Jump ↑',jump,true);btn('Pause',pause);tip.textContent='Tap the scene or press Space to jump. Every 10 berries restores a heart. Hearts and milk heal too. Jump at the river arrow, then again on the lily pad. P pauses.'}
+function pause(){if(mode==='play'){mode='pause';clean();btn('Resume',pause,true);btn('Go Home',menu)}else if(mode==='pause'){mode='play';playTools()}}
+function jump(){if(mode==='play')run.buffer=.14}
+function over(){mode='over';clean();btn('Try Again',()=>begin(run.cosy),true);btn('Go Home',menu);tip.textContent='Your treats are safe. Visit Feed the Kitten to use them.';beep(270,.4,90)}
+function land(x,w){R(x,143,w,47,'#ad6872');R(x,146,w,41,'#d89380');R(x,143,w,8,'#629268');R(x,142,w,5,'#aede82')
+for(let i=4;i<w-3;i+=9){R(x+i,150+i%25,4,2,'#f2b191');R(x+i,142-i%4,2,4,'#aede82');if(i%5===0){R(x+i,137,1,6,'#5b995d');R(x+i-1,136,4,3,cream);R(x+i,137,2,1,'#ffb651')}}}
+function obstacle(o,x){
+let k=o.k
+if(k==='thorns')for(let i=0;i<3;i++)for(let j=0;j<6;j++)R(x-10+i*7-j*.5,131+j*2,2+j,2,j<2?'#ec618c':'#53765e')
+if(k==='log'){O(x,133,10,10,ink);O(x,133,8,8,'#d08155');O(x,133,5,5,'#ffcd8e');R(x+sin(t*6)*3,133+Math.cos(t*6)*3,3,2,ink)}
+if(k==='snail'){O(x,140,11,3,'#d6df7d');O(x+3,135,7,7,'#975078');O(x+3,135,5,5,'#ff94ab');O(x+3,135,2,2,ink);for(let i of [-10,-7]){R(x+i,133,1,8,ink);R(x+i,132,2,2,ink)}}
+if(k==='mushroom'){R(x-4,133,8,10,cream);O(x,132,10,7,'#854699');R(x-6,130,3,3,cream);R(x+2,127,3,3,cream)}
+if(k==='bee'){let y=129+sin(t*5)*3;O(x,y-5,5,3+sin(t*30)*2,'white');O(x,y,9,6,'#ffcd41');R(x-1,y-6,3,12,ink);R(x-6,y-2,2,2,ink)}
+}
+function game(dt){
+let r=run
+if(mode==='play'){
+ r.d+=dt*Math.min(115,79+r.d/500);r.shield=Math.max(0,r.shield-dt)
+ while(r.next<r.d+460){
+ let n=r.index++,k=['snail','thorns','river','mushroom','log','hole','bee'][n%7],x=r.next
+ r.objects.push({x,k},{x:x-51,k:'berry',y:133},{x,k:'berry',y:96},{x:x+53,k:n%6===4?'milk':n%6===2?'heart':n%3===1?'cake':'berry',y:132})
+ r.next+=k==='river'?208:160+(n*31%34)}
+ r.objects=r.objects.filter(o=>o.x>r.d-110&&!o.got)
+ r.coyote=r.ground?.09:r.coyote-dt
+ if(r.buffer>0&&r.coyote>0){r.v=r.objects.some(o=>o.k==='river'&&o.x-r.d>30&&o.x-r.d<97)?-Math.min(196,230*(r.objects.find(o=>o.k==='river'&&o.x-r.d>30).x-r.d)/Math.min(115,79+r.d/500)+4):-222;r.ground=false;r.coyote=0;r.buffer=0;beep(360,.11,690)}
+ r.buffer-=dt;r.v+=455*dt;r.y+=r.v*dt
+ let floor=true,hurt=false
+ for(let o of r.objects){let dx=Math.abs(o.x-r.d)
+ if(o.k==='river'||o.k==='hole'){if(o.k==='river'?dx<48&&dx>13:dx<23)floor=false;continue}
+ if(o.y){if(dx<14&&Math.abs(r.y-8-o.y)<16){o.got=true;let food=o.k==='berry'||o.k==='cake'
+ if(food){let b=o.k==='cake'?3:1;r.fruit+=b;p.berries+=b;r.bonus+=b*10;if(r.fruit%10<b)r.hp=Math.min(3,r.hp+1)}
+ else{r.hp=Math.min(3,r.hp+1);r.bonus+=20}beep(760);save()}continue}
+ if(dx<16&&r.y>(o.k==='bee'?121:o.k==='log'?126:130))hurt=true}
+ if(r.y>=143&&floor&&r.v>=0&&r.y<156){r.y=143;r.ground=true;r.v=0}else r.ground=false
+ if(r.y>155){hurt=true;r.y=143;r.v=-165;r.ground=false}
+ r.score=Math.floor(r.d/5)+r.bonus;let key=r.cosy?'cosy':'best';if(r.score>p[key])p[key]=r.score
+ if(hurt&&!r.shield){r.shield=2;if(!r.cosy)r.hp--;beep(300,.2,120);save();if(!r.hp)over()}
+ }
+ sky(r.d);let end=-Math.ceil(r.d%180)-180
+ for(let o of r.objects)if(o.k==='river'||o.k==='hole'){let x=o.x-r.d+64,w=o.k==='river'?48:23
+ if(x-w>end)land(end,x-w-end);end=x+w
+ if(o.k==='river'&&x>100)txt('↑',x-63,136,13,ink);if(o.k==='hole')R(x-w,143,w*2,47,'#563452')
+ else{O(x,146,15,4,'#33745a');O(x,143,14,3,'#84cd66');O(x+8,141,4,2,pink)}}
+ if(end<400)land(end,400-end)
+ for(let o of r.objects){let x=o.x-r.d+64;if(o.got)continue
+ if(o.k==='berry')berry(x,o.y)
+ else if(o.y)txt({milk:'🥛',heart:'💗',cake:'🍰'}[o.k],x,o.y+4,13)
+ else obstacle(o,x)}
+ g.globalAlpha=r.shield>0&&sin(t*20)>0?.52:1;cat(64,r.y,1,mode==='over',mode==='play'&&r.ground,r.shield>1.55);g.globalAlpha=1
+ bar(r.cosy?'♡ Unlimited':'♥'.repeat(r.hp)+'♡'.repeat(3-r.hp),'🍓 '+r.fruit,Math.floor(r.d/10)+' m','Score '+r.score)
+ if(mode==='over'){sky();tree(35,142);land(0,400);cat(58,142,1.6,true)}
+ if(mode==='over'||mode==='pause'){R(64,39,272,67,ink);R(66,41,268,63,'#fff2eb');txt(mode==='over'?'Oops! Kitty needs a little nap.':'Paused',200,66,12);txt('Score '+r.score+'   Best '+p[r.cosy?'cosy':'best']+'   Berries '+r.fruit,200,88,10)}
+}
+function pet(a){
+ let cost={Milk:[2,0],Fish:[0,2],Strawberry:[1,0],Yarn:[0,1],Butterfly:[0,0],Pet:[0,0],Nap:[0,0]}[a]
+ if(p.berries<cost[0]||p.coins<cost[1]){msg.textContent='Collect berries in Adventure or coins in Chase.';return}
+ if(['Yarn','Butterfly'].includes(a)&&p.energy<10){msg.textContent='Kitty needs a nap first.';return}
+ p.berries-=cost[0];p.coins-=cost[1];action=a;petUntil=t+(a==='Nap'?5:2.5)
+ if(['Yarn','Butterfly'].includes(a)){p.energy-=10;p.joy+=20;p.food-=4}
+ else if(a==='Pet')p.joy+=8
+ else if(a==='Nap')p.energy+=35
+ else{p.food+=a==='Strawberry'?12:28;p.joy+=4}
+ for(let k of ['joy','energy','food'])p[k]=Math.max(0,Math.min(100,p[k]))
+ msg.textContent={Pet:'Prrrr… ♡',Nap:'A cosy little nap…',Yarn:'Pounce!',Butterfly:'Catch it, kitty!'}[a]||'Yum! ♡';if(a==='Pet'){beep(65,.65,48)}else beep();save()}
+function care(){clean();mode='care';action='';petUntil=0
+ for(let [a,label] of Object.entries({Pet:'♡ Pet',Strawberry:'Strawberry · 1 🍓',Milk:'Milk · 2 🍓',Fish:'Fish · 2 🪙',Yarn:'Yarn · 1 🪙',Butterfly:'Butterfly',Nap:'Nap'}))btn(label,()=>pet(a))
+ btn('🎀 Bows',closet,true);tip.textContent='Tap your kitten to pet her. Collect berries in Adventure and coins in Chase for treats, toys and bows.'}
+function closet(){clean();['Rose','Mint','Lilac','Honey'].forEach((name,i)=>btn(name+(p.bow===i?' ✓':p.owned.includes(i)?'':' · 5 🪙'),()=>{if(!p.owned.includes(i)){if(p.coins<5){msg.textContent='Earn five coins in Contribution Chase.';return}p.coins-=5;p.owned.push(i)}p.bow=i;save();closet()},p.bow===i));btn(p.hasBell?(p.bell?'Remove bell':'Wear bell'):'Bell · 3 🪙',()=>{if(!p.hasBell){if(p.coins<3){msg.textContent='Earn three coins in Chase.';return}p.coins-=3;p.hasBell=true}p.bell=!p.bell;save();closet()});btn('Back',care)}
+function lounge(){
+ sky();R(0,0,400,7,ink);for(let x of [0,76,317,394])R(x,0,7,123,'#985b71');R(0,118,400,72,'#c57a76');for(let y=119;y<190;y+=14)R(0,y,400,2,'#98566c')
+ for(let x of [0,334]){R(x,0,66,123,'#fdacc3');for(let i=0;i<4;i++)R(x+12+i*15,0,5,123,'#ea8da9');R(x,78,66,9,'#fff0cb')}
+ O(200,151,116,25,ink);O(200,148,115,23,'#ef85a1');O(200,144,108,19,'#ffbfd0')
+ let a=t<petUntil?action:'',play=['Yarn','Butterfly'].includes(a)
+ cat(200+(play?sin(t*6)*28:0),146-(play?Math.abs(sin(t*6))*15:0),4,a==='Nap',play)
+ if(a){txt(({Nap:'z z Z',Pet:'♥ ♥ ♥',Fish:'🐟',Yarn:'🧶',Butterfly:'🦋',Milk:'🥛',Strawberry:'🍓'})[a],play?244+sin(t*6)*45:a==='Pet'?200:267,play?98+sin(t*7)*30:a==='Pet'?58:135,18,'#c72264')}else if(msg.textContent==='Prrrr… ♡'||msg.textContent.includes('nap…'))msg.textContent=''
+ bar('Fullness '+p.food+'%','Happiness '+p.joy+'%','Energy '+p.energy+'%')}
+async function sync(){
+ try{let res=await fetch('https://raw.githubusercontent.com/Nunusenpai/Nunusenpai/main/assets/garden.svg',{cache:'no-store'})
+ if(!res.ok)return
+ let xml=new DOMParser().parseFromString(await res.text(),'image/svg+xml'),days=[...xml.querySelectorAll('rect[width="11"]')].filter(e=>Number(e.getAttribute('y'))<140).map(e=>pal.indexOf(e.getAttribute('fill').replace('#f3dce8',pal[0])))
+ if(days.length>350&&days.length<=371&&days.every(x=>x>=0)){grid=days.join('');live=true;if(page==='chase'&&!steps)chase()}}catch{}}
+function chase(){clean();mode='chase';board=Array.from(grid,Number);hero=Math.max(0,board.findIndex(Boolean)-21);while(board[hero])hero++;points=steps=0;won=false;left=board.filter(Boolean).length;startTime=null
+ let pad=document.createElement('div');pad.id='pad';tools.append(pad)
+ ;['↑','←','↓','→'].forEach((k,i)=>{let b=btn(k,()=>move(k),false,pad);b.setAttribute('aria-label',['Up','Left','Down','Right'][i]);b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);held=k;repeat=t+.32;move(k)};b.onclick=e=>{if(!e.detail)move(k)};b.onlostpointercapture=()=>held=''})
+ btn('Restart',chase);tip.textContent='Use arrows, WASD or the pad. Collect every pink day. Darker pink earns more coins. The board scrolls as you move.'}
+function move(k){if(page!=='chase'||won)return;let dest=hero+({'↑':-1,'↓':1,'←':-7,'→':7})[k]
+ if(dest<0||dest>=board.length||(Math.abs(dest-hero)===1&&Math.floor(hero/7)!==Math.floor(dest/7)))return
+ hero=dest;steps++;startTime??=t
+ if(board[hero]){let n=board[hero];p.coins+=n;points+=n;left--;board[hero]=0;beep(430+n*120)
+ if(!left){won=true;finished=Math.max(1,round(t-startTime));p.record=p.record?Math.min(finished,p.record):finished;msg.textContent='Garden cleared! '+finished+' seconds · Best '+p.record+' seconds';held='';btn('Spend coins',()=>go('kitten'),true)}save()}}
+function garden(){
+ if(held&&t>repeat){repeat=t+.105;move(held)}
+ let col=Math.floor(hero/7),first=Math.max(0,Math.min(col-9,Math.ceil(board.length/7)-19))
+ sky();R(5,17,390,156,ink);R(7,19,386,152,'#fff7f2')
+ for(let j=0;j<19;j++)for(let i=0;i<7;i++){let idx=(first+j)*7+i,x=11+20*j,y=25+i*20
+ if(idx>=board.length)continue;R(x,y,18,18,pal[board[idx]]);if(board[idx])txt('✦',x+9,y+13,11,'#fff');if(hero===idx)cat(x+9,y+16,.76)}
+ txt('Weeks '+(first+1)+'–'+(first+19)+' / '+Math.ceil(board.length/7)+'   '+(live?'GitHub garden':'Saved garden'),200,13,10,night?'white':ink)
+ bar('Days left '+left,'Coins +'+points,'Time '+(won?finished:startTime===null?0:Math.floor(t-startTime))+'s')}
+function go(k){if(run)save();held='';page=k;location.hash=k;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===k));({adventure:menu,kitten:care,chase})[k]()}
+function route(){let k=location.hash.slice(1);if(!['adventure','kitten','chase'].includes(k))k='adventure';if(k!==page)go(k)}
+onhashchange=route;document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{b.blur();if(page!==b.dataset.page)go(b.dataset.page)})
+cv.onclick=()=>{if(page==='kitten')pet('Pet');else if(mode==='play')jump();else if(mode==='menu')begin(false)}
+onkeydown=e=>{if(e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;let k=({ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',w:'↑',s:'↓',a:'←',d:'→'})[e.key]
+if(page==='chase'&&k){e.preventDefault();move(k)}
+if(page==='adventure'&&!e.repeat){if([' ','ArrowUp','w'].includes(e.key)){e.preventDefault();if(mode==='menu')begin(false);else jump()}if(e.key==='p'||e.key==='Escape')pause()}}
+onblur=()=>{held='';if(mode==='play')pause();save()};onpagehide=save
+let prev=performance.now()
+function frame(ms){let dt=Math.min(.04,(ms-prev)/1000);prev=ms;t+=dt
+ if(mode==='menu'){sky(t*9);land(0,400);cat(112,142,2,false,true);berry(174,122+sin(t*3)*3,2);berry(218,115+sin(t*3)*3,2);berry(262,122+sin(t*3)*3,2);txt('Choose your adventure',200,177,12,'#4e2942')}
+ else if(page==='adventure')game(dt);else if(page==='chase')garden();else lounge()
+ requestAnimationFrame(frame)}
+route();sync();requestAnimationFrame(frame)
+</script></html>
