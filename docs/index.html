@@ -1,15 +1,16 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nunu’s Adventure</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background-color:#ffeef2;background-image:linear-gradient(90deg,#ed99aa15 50%,transparent 50%),linear-gradient(#ed99aa15 50%,transparent 50%);background-size:36px 36px;color:#552f49;font:16px/1.5 system-ui,sans-serif}main{width:min(94%,890px);margin:3vh auto}header,nav,footer,#tools,#hud{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font:bold clamp(24px,5vw,40px) Georgia;margin:10px 0 18px;letter-spacing:-1px}a{color:#783453;font-weight:bold}button,#wallet{font:bold 14px/1.3 system-ui;color:inherit;background:#fffaf6;border:2px solid #713c58;border-radius:12px;padding:9px 14px;box-shadow:0 3px #713c58;cursor:pointer;touch-action:manipulation}button:hover,button:focus-visible{background:#ffdee8}button:active{transform:translateY(2px);box-shadow:none}#wallet{cursor:default;background:#fff6da}nav{margin-bottom:14px}nav button{flex:1;padding:12px 4px}button[aria-pressed=true],.primary{background:#ffacd0}section{padding:12px;border-radius:20px;background:#fffaf4;border:2px solid #713c58;box-shadow:0 6px #bd7794}#hud{font:bold 15px monospace;padding:4px 5px 12px}canvas{display:block;width:100%;image-rendering:pixelated;background:#ffdcdd;border-radius:10px;touch-action:manipulation;cursor:pointer}#tools{justify-content:center;margin:16px 0 9px}#tools button:nth-child(even){background:#c4efe0}#tip,#message{text-align:center;margin:10px auto 0;font-size:14px}#message{font-weight:bold;color:#98385a}#message:empty{display:none}footer{margin:20px 4px;font-size:13px}@media(max-width:600px){main{margin:10px auto}section{padding:6px}#hud{font-size:12px}button,#wallet,nav button{font-size:12px;padding:8px}h1{margin-bottom:4px}header{margin-bottom:12px}#tip{font-size:13px}#tools{gap:7px}footer{justify-content:center}}
+#player{font:bold 14px system-ui;text-align:center;margin:14px 0 0}#nick{font:16px system-ui;color:inherit;border:2px solid #b76e8b;border-radius:10px;background:#fff7fa;padding:7px 10px;margin-left:5px;width:min(54%,180px)}#nick:focus{outline:2px solid #713c58;outline-offset:2px}#wallet{overflow-wrap:anywhere}
 </style>
 <main><header><h1>Nunu’s Adventure</h1><div id="wallet"></div></header>
-<section><div id="hud"></div><canvas width="800" height="380" aria-label="Animated kitten game" tabindex="0"></canvas><div id="tools"></div><div id="message" role="status"></div><p id="tip"></p></section>
+<section><div id="hud"></div><canvas width="800" height="380" aria-label="Animated kitten game" tabindex="0"></canvas><div id="player"><label>Nickname <input id="nick" maxlength="16" placeholder="Guest (optional)" autocomplete="off" enterkeyhint="done"></label></div><div id="tools"></div><div id="message" role="status"></div><p id="tip"></p></section>
 <footer><a href="https://github.com/Nunusenpai">♡ Nunu’s GitHub</a><span id="storage">Progress saved in this browser</span><button id="light"></button><button id="sound">Sound off</button></footer></main>
 <script>
 const $=id=>document.getElementById(id),cv=document.querySelector('canvas'),g=cv.getContext('2d'),tools=$('tools'),tip=$('tip'),msg=$('message'),ink='#572e4c',cream='#fff0d8',pink='#fa80ac',pal=['#f1dfe6','#ffa8c7','#f579ae','#df4086','#9b155d']
 let p={best:0,bow:0},night=false,sound=false,audio,t=0,mode,run
 try{Object.assign(p,JSON.parse(localStorage.getItem('nunu-arcade-v1')))}catch{}
-function save(){try{localStorage.setItem('nunu-arcade-v1',JSON.stringify(p))}catch{$('storage').textContent='Progress lasts for this visit'}$('wallet').textContent='Best · '+p.best}
+function save(){try{localStorage.setItem('nunu-arcade-v1',JSON.stringify(p))}catch{$('storage').textContent='Progress lasts for this visit'}$('wallet').textContent=(p.nickname?.trim()||'Guest')+' · Best · '+p.best}
 function beep(h=600,l=.12,end=h*1.5){if(!sound)return;audio??=new AudioContext();let o=audio.createOscillator(),a=audio.createGain(),now=audio.currentTime;o.frequency.value=h;o.frequency.exponentialRampToValueAtTime(end,now+l);a.gain.value=.055;a.gain.exponentialRampToValueAtTime(.001,now+l);o.connect(a).connect(audio.destination);o.start();o.stop(now+l)}
 $('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Sound on':'Sound off';beep()}
 function lights(){ $('light').textContent=night?'☀ Day':'☾ Night'}
@@ -60,8 +61,8 @@ function level(d){return Math.min(4,Math.floor(d/1200))}
 // v² = v0² + 2ad keeps acceleration independent of display refresh rate.
 function pace(d){return Math.min(520,Math.sqrt(240**2+4.8*d))/speed(d)}
 function speed(d){return Math.min(164,96+d*68/4800)}
-function menu(){save();clean();mode='menu';run=null;bar('♥♥♥','Willow Creek','Easy → Hardest+');btn('Start adventure',begin,true);tip.textContent='Start with three lives. Collect 100 strawberries or a pink heart to restore one life, up to three. Tap Space for a short hop. Hold it for a high jump. Land on the lily pad and jump again. The pace keeps climbing past Hardest. Watch for changes in the gaps.'}
-function begin(){clean();mode='play';run={held:false,rising:false,hp:3,d:0,y:143,v:0,ground:true,shield:0,fruit:0,score:0,bonus:0,objects:[],next:170,index:0,buffer:0,coyote:0};playTools();beep()}
+function menu(){$('player').hidden=false;save();clean();mode='menu';run=null;bar('♥♥♥','Willow Creek','Easy → Hardest+');btn('Start adventure',begin,true);tip.textContent='Start with three lives. Collect 100 strawberries or a pink heart to restore one life, up to three. Tap Space for a short hop. Hold it for a high jump. Land on the lily pad and jump again. The pace keeps climbing past Hardest. Watch for changes in the gaps.'}
+function begin(){$('nick').blur();$('player').hidden=true;clean();mode='play';run={held:false,rising:false,hp:3,d:0,y:143,v:0,ground:true,shield:0,fruit:0,score:0,bonus:0,objects:[],next:170,index:0,buffer:0,coyote:0};playTools();beep()}
 function playTools(){clean();let b=btn('Hold to jump ↑',()=>{},true);wire(b);btn('Pause',pause);tip.textContent='Tap for a hop. Hold Space, the scene or the jump button to go higher. Release to shorten the jump. Land on the lily pad, then jump again. P pauses.'}
 function wire(el){
  el.style.touchAction='none'
@@ -134,11 +135,12 @@ if(mode==='play'){
 wire(cv)
 const jumpKey=e=>['Space','ArrowUp','KeyW'].includes(e.code)
 onkeydown=e=>{
+ if(e.target===$('nick')){if(e.key==='Enter'&&!e.isComposing)e.target.blur();return}
  if(e.target.tagName==='BUTTON'&&e.key==='Enter')return
  if(jumpKey(e)){e.preventDefault();if(e.repeat)return;if(mode==='menu')begin();else jump()}
  else if(!e.repeat&&(e.key==='p'||e.key==='Escape'))pause()
 }
-onkeyup=e=>{if(jumpKey(e))release()}
+onkeyup=e=>{if(e.target!==$('nick')&&jumpKey(e))release()}
 onblur=()=>{if(mode==='play')pause();save()};onpagehide=save
 let prev=performance.now()
 function frame(ms){let dt=Math.min(.04,(ms-prev)/1000);prev=ms;t+=dt
@@ -146,5 +148,7 @@ function frame(ms){let dt=Math.min(.04,(ms-prev)/1000);prev=ms;t+=dt
  else {dt*=pace(run.d);while(dt>1/120&&mode==='play'){game(1/120,true);dt-=1/120}game(dt,false)}
  requestAnimationFrame(frame)}
 
+$('nick').value=p.nickname||''
+$('nick').oninput=()=>{p.nickname=$('nick').value;save()}
 menu();requestAnimationFrame(frame)
 </script></html>
