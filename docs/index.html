@@ -1,11 +1,14 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nunu’s Little Arcade</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background-color:#ffeef2;background-image:linear-gradient(90deg,#ed99aa15 50%,transparent 50%),linear-gradient(#ed99aa15 50%,transparent 50%);background-size:36px 36px;color:#552f49;font:16px/1.5 system-ui,sans-serif}main{width:min(94%,890px);margin:3vh auto}header,nav,footer,#tools,#hud{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font:bold clamp(24px,5vw,40px) Georgia;margin:10px 0 18px;letter-spacing:-1px}a{color:#783453;font-weight:bold}button,#wallet{font:bold 14px/1.3 system-ui;color:inherit;background:#fffaf6;border:2px solid #713c58;border-radius:12px;padding:9px 14px;box-shadow:0 3px #713c58;cursor:pointer;touch-action:manipulation}button:hover,button:focus-visible{background:#ffdee8}button:active{transform:translateY(2px);box-shadow:none}#wallet{cursor:default;background:#fff6da}nav{margin-bottom:14px}nav button{flex:1;padding:12px 4px}button[aria-pressed=true],.primary{background:#ffacd0}section{padding:12px;border-radius:20px;background:#fffaf4;border:2px solid #713c58;box-shadow:0 6px #bd7794}#hud{font:bold 15px monospace;padding:4px 5px 12px}canvas{display:block;width:100%;image-rendering:pixelated;background:#ffdcdd;border-radius:10px;touch-action:manipulation;cursor:pointer}#tools{justify-content:center;margin:16px 0 9px}#tools button:nth-child(even){background:#c4efe0}#tip,#message{text-align:center;margin:10px auto 0;font-size:14px}#message{font-weight:bold;color:#98385a}#message:empty{display:none}footer{margin:20px 4px;font-size:13px}#pad{display:grid;grid-template-columns:repeat(3,48px);gap:5px}#pad button{padding:8px;touch-action:none}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}@media(max-width:600px){main{margin:10px auto}section{padding:6px}#hud{font-size:12px}button,#wallet,nav button{font-size:12px;padding:8px}h1{margin-bottom:4px}header{margin-bottom:12px}#tip{font-size:13px}#tools{gap:7px}footer{justify-content:center}}
-</style>
+#rank{margin-top:22px}#rank h2{margin:0;font:700 22px Georgia}#rank p{font-size:13px}#rank select{padding:8px;border:1px solid #a26881;border-radius:9px;background:white;color:inherit}#rank li{padding:3px}#rank li b{float:right}#post{font-size:14px;overflow-wrap:anywhere}#post input{padding:6px;width:100%;font:14px monospace}#rank button{margin:3px 3px 5px 0}#rank a{font-size:14px}</style>
 <main><header><h1>Nunu’s Little Arcade</h1><div id="wallet"></div></header>
-<nav><button data-page="adventure">Little Adventure</button><button data-page="kitten">Feed the Kitten</button><button data-page="chase">Contribution Chase</button></nav>
-<section><div id="hud"></div><canvas width="400" height="190" aria-label="Animated kitten game" tabindex="0"></canvas><div id="tools"></div><div id="message" role="status"></div><p id="tip"></p></section>
-<footer><a href="https://github.com/Nunusenpai">♡ Nunu’s GitHub</a><span id="storage">Progress saved in this browser</span><button id="light"></button><button id="sound">Sound off</button></footer></main>
+<nav><button data-page="chase">Contribution Chase</button><button data-page="kitten">Feed the Kitten</button><button data-page="adventure">Nunu’s Adventure</button></nav>
+<section><div id="hud"></div><canvas width="800" height="380" aria-label="Animated kitten game" tabindex="0"></canvas><div id="tools"></div><div id="message" role="status"></div><p id="tip"></p></section>
+<section id="rank"><header><h2>♡ High scores</h2><select id="league" aria-label="Leaderboard"><option value="Chase">Contribution Chase</option><option value="Adventure">Nunu’s Adventure</option><option value="Cosy">Cosy mode</option></select></header>
+<p id="personal"></p><ol id="ranks"></ol><p id="status" role="status"></p>
+<button id="share" class="primary">Share score</button> <button id="refresh">Refresh</button> <a href="https://github.com/Nunusenpai/Nunusenpai/issues/1" target="_blank" rel="noopener">Score thread ↗</a>
+<div id="post" role="status"></div><p>Play as a guest or share your best result in a public GitHub comment. Your GitHub username appears automatically. Scores are self-reported. The fastest time wins Chase. Feed the Kitten is just for fun.</p></section><footer><a href="https://github.com/Nunusenpai">♡ Nunu’s GitHub</a><span id="storage">Progress saved in this browser</span><button id="light"></button><button id="sound">Sound off</button></footer></main>
 <script>
 const $=id=>document.getElementById(id),cv=document.querySelector('canvas'),g=cv.getContext('2d'),tools=$('tools'),tip=$('tip'),msg=$('message'),ink='#572e4c',cream='#fff0d8',pink='#fa80ac',pal=['#f1dfe6','#ffa8c7','#f579ae','#df4086','#9b155d']
 let p={berries:0,coins:0,best:0,cosy:0,record:0,food:65,joy:64,energy:82,bow:0,owned:[0],stamp:Date.now()},night=false,sound=false,audio,t=0,page,mode,run,petUntil=0,action='',held='',repeat=0,grid='0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000113000000000000000000000000000000000000000000000000000000000000300000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101000000000000010000000000000200344',live=false,board,hero,left,points,won,startTime,finished,steps
@@ -17,53 +20,50 @@ function lights(){ $('light').textContent=night?'☀ Day':'☾ Night'}
 $('light').onclick=()=>{night=!night;lights()};lights();save()
 const round=Math.round,sin=Math.sin,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(round(x),round(y),round(w),round(h))},O=(x,y,w,h,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(round(x),round(y),w,h,0,0,7);g.fill()},txt=(s,x,y,n=10,c=ink)=>{g.fillStyle=c;g.font='bold '+n+'px monospace';g.textAlign='center';g.fillText(s,x,y)},line=(x,y,X,Y,c,w=1)=>{let d=Math.max(Math.abs(X-x),Math.abs(Y-y),1);for(let i=0;i<=d;i++)R(x+(X-x)*i/d,y+(Y-y)*i/d,w,w,c)}
 function sprite(rows,x,y,s,col){rows.forEach((row,j)=>[...row].forEach((k,i)=>{if(col[k])R(x+i*s,y+j*s,s,s,col[k])}))}
-const bows=['#ff91ba','#81ddc2','#c9a2ff','#ffcb54']
+g.scale(2,2);g.imageSmoothingEnabled=true;const bows=['#ff91ba','#81ddc2','#c9a2ff','#ffcb54']
+const art=(url)=>{let img=new Image();img.src=url;return img},rooms=[art('day.svg'),art('night.svg')]
+const kittenSource=`<svg width="240" height="132" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 66">
+<style>@keyframes wag{to{transform:rotate(-32deg)}}@keyframes blink{0%,88%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}@media(prefers-reduced-motion:no-preference){#tail{transform-origin:78px 47px;animation:wag 1.5s ease-in-out infinite alternate}#eyes{transform-origin:34px 35px;animation:blink 3s infinite}}</style>
+<ellipse cx="57" cy="57" rx="47" ry="5" fill="#cc96ab" opacity=".45"/>
+<g stroke="#624753" stroke-width="2.6" stroke-linejoin="round" fill="#fff1de">
+<g id="tail" fill="none" stroke-linecap="round"><path d="M77 47Q104 56 108 29" stroke-width="13"/><path d="M77 47Q104 56 108 29" stroke="#ffc093" stroke-width="8"/></g>
+<path d="M30 54Q27 25 59 22Q91 20 91 48Q91 57 77 56Z"/>
+<path d="M59 23q4 18 17 15l8-6q-8-11-25-9" fill="#ffc093" stroke="none"/>
+<path d="M12 32L14 10Q16 7 29 19Q35 17 41 19Q56 6 57 12L58 34Q62 53 35 53Q7 52 12 32Z"/>
+<path d="M16 14L24 21L16 25M54 14L46 21L54 25" fill="#ffafbd" stroke="none"/>
+<g transform="translate(52 17) rotate(22) scale(.9)" stroke="#874962" stroke-width="1.6" fill="#ffc4dc">
+<path d="M0 0Q-12-12-11-1Q-12 10 0 2Q12 10 11-1Q12-12 0 0Z"/>
+<path d="M-6-1L-2 1L-6 2M6-1L2 1L6 2" fill="none" stroke="#e688ad" stroke-linecap="round"/>
+<circle r="3.2" fill="#ffa8ca"/><path d="M-9-2Q-9-5-6-3M6-3Q9-5 9-2" stroke="#fff3fa" fill="none" stroke-linecap="round"/>
+</g>
+<g id="eyes" fill="#513643" stroke="none"><path d="M22 34Q20 34 19.4 32.7M23 33Q21.7 32.3 21.7 31.2M48 34Q50 34 50.6 32.7M47 33Q48.3 32.3 48.3 31.2" stroke="#513643" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+<circle cx="24" cy="35" r="3"/><circle cx="46" cy="35" r="3"/></g>
+<path d="M31 40q2 4 4 0q2 4 4 0" fill="none" stroke-width="1.6"/>
+<path d="M17 40h7m22 0h7" stroke="#ffabb1" stroke-width="4"/>
+<ellipse cx="28" cy="53" rx="8" ry="5"/><ellipse cx="46" cy="53" rx="8" ry="5"/>
+</g></svg>
+`
+const cats=bows.map((shade,i)=>[0,1].map(nap=>art('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(kittenSource.replace('#ffc4dc',i?shade:'#ffc4dc').replace('#ffa8ca',shade).replace('</style>',(nap?'#eyes{animation:none;transform:scaleY(.16);transform-origin:34px 35px}':'')+'</style>')))))
 function cat(x,y,s=1,sleep=false,move=false,surprise=false){
-g.save();g.translate(round(x),round(y));g.scale(s,s)
-if(p.bell){R(0,-6,9,2,'#ef5184');O(4,-4,2,2,'#ffca35')}
-let b=bows[p.bow],blink=sleep||t%3.8>3.63,a=move?round(sin(t*16)*1.5):0
-for(let [c,w] of [[ink,5],['#ffb37e',3]]){line(-6,-6,-13,-6,c,w);line(-13,-6,-16,-11+sin(t*4)*2,c,w)}
-let rise=move?Math.abs(a):sleep?round(sin(t*3)*.65):0
-O(-3,-6-rise,10,6,ink);O(-3,-6-rise,9,5,cream);O(-7,-9-rise,4,2,'#ffbd89')
-for(let j of [-7,3,8]){R(j,-5+(j==3?a:-a),5,6,ink);R(j+1,-4+(j==3?a:-a),3,4,cream)}
-g.translate(0,(sleep?3:0)-rise)
-sprite(['##..........##','#f##......##f#','#fpp######ppf#','#ffffffffffff#','#ffffffffffff#','#ffffffffffff#','#ffffffffffff#','#ffffffffffff#','.#ffffffffff#.','..##########..'],-2,-15,1,{'#':ink,f:cream,p:pink})
-for(let i of [1,8]){R(i,-10,2,blink?1:2,ink);R(i+(i==1?-1:2),-11,1,1,ink);R(i,-8,2,1,pink)}
-R(5,-9,1,1,ink);R(4,-8,3,surprise?3:1,surprise?pink:ink)
-sprite(['##...##','#b###b#','#bbfbb#','#b###b#','##...##'],7,-17,1,{'#':ink,b,f:'#fff'})
-g.restore()}
+ let image=cats[p.bow][+sleep];if(!image.naturalWidth)return
+ g.save();g.translate(x,y+(move?Math.sin(t*17)*s*.85:0));g.scale(-s*.31,s*.31*(1+.018*Math.sin(t*2)));g.drawImage(image,-56,-58,120,66);if(p.bell)O(56, -9,5,5,'#ffc847');g.restore()
+ if(surprise)txt('!',x,y-21*s,11,'#ff3769')}
+function room(){return rooms[+night]}
 function berry(x,y,s=1){sprite(['..g.g..','rgggggr','rrrrrrr','rwrwrwr','.rrrrr.','..rwr..','...r...'],x-3*s,y-3*s,s,{r:'#ed3766',w:'#fff7b1',g:'#357953'})}
 function sky(d=0){
-for(let i=0;i<10;i++)R(0,i*19,400,19,night?'hsl(252 37% '+(23+i*4)+'%)':'hsl('+(204+i*14)+' 83% '+(81+i*1.65)+'%)')
-O(307,34,17,17,'#fff5bf');if(night)O(313,30,15,15,'#564577')
-for(let i=0;i<42;i++){let x=(i*137+60000-d*.05%400)%400,y=i*41%73;if(night){R(x,y,1,1,'#fff');if(sin(t*2+i)>.8){R(x-1,y,3,1,cream);R(x,y-1,1,3,cream)}}else if(i%7==0){O(x,y,19,4,'#fff5f2');O(x+6,y-4,9,6,'#fff5f2')}}
-for(let i=0;i<13;i++){let x=(i*51+663-d*.14%663)%663-74;O(x,117,71,34+i*19%32,night?'#514477':'#bda8ce');O(x,122,54,25+i*13%34,night?'#35516b':'#89bbab')}
-R(0,112,400,78,night?'#3b6585':'#76cdd1')
-for(let i=0;i<85;i++)R((i*47+t*9)%420-18,114+i*17%73,3+i%14,1,night?'#78a0b5':'#c2f5e6')
-for(let j=0;j<3;j++){let x=(j*250+750-d*.33%750)%750-140
-O(x+80,111,112,12,night?'#415d66':'#9ecb8b')
-house(x+70,111);tree(x,111)}
-if(night)R(0,0,400,190,'#25164e30')}
-function house(x,y){
-R(x,y-32,47,32,ink);R(x+2,y-30,43,29,'#ffe1bf');R(x+33,y-51,7,19,'#aa6067')
-for(let i=0;i<12;i++){R(x+17-2*i,y-54+i*2,14+i*4,3,ink);R(x+19-2*i,y-54+i*2,10+i*4,2,i%3?'#f484a4':'#ffafba')}
-O(x+16,y-14,8,8,ink);R(x+8,y-14,16,14,ink);O(x+16,y-14,6,6,'#c57c68');R(x+10,y-14,12,13,'#c57c68');R(x+18,y-10,2,2,'#fff590')
-for(let i=0;i<4;i++)R(x+29+i%2*6,y-22+Math.floor(i/2)*7,5,6,night?'#ffde71':'#9f9ec2')
-for(let i=0;i<7;i++)R(x+1+4*i,y-29,4,6,i%2?cream:pink)}
-function tree(x,y){
-line(x,y-9,x+9,y-62,'#835269',10);line(x+4,y-39,x+36,y-69,'#835269',6)
-for(let i=0;i<18;i++){let X=x-31+i*4,Y=y-68+round(13*Math.cos(i*.36)),n=11+i*7%14
-O(X,Y,12,13,'#da719f');O(X,Y-4,11,11,i%3?'#ffabc5':'#ffcad3')
-for(let k=0;k<n;k++){let a=X+sin(t*1.35-i*.18-k*.05)*k*.26;R(a,Y+2*k,4,4,'#d8689c');R(a+1,Y+2*k,2,3,k%3?'#ff9cbd':'#ffd2d8')}}}
+ R(0,0,400,190,night?'#363258':'#f6c7ce')
+ if(room().naturalWidth)g.drawImage(room(),69,58+sin(d*.002)*2,155,94,0,0,400,147)
+ R(0,143,400,47,night?'#3b6585':'#76cdd1')
+ for(let i=0;i<60;i++)R((i*47+t*9)%420-18,146+i*17%44,3+i%14,1,night?'#78a0b5':'#c2f5e6')}
 function btn(label,fn,primary=false,parent=tools){let b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.onclick=()=>{b.blur();fn()};parent.append(b);return b}
 function bar(...items){let s=items.map(x=>'<span>'+x+'</span>').join('');if($('hud').innerHTML!==s)$('hud').innerHTML=s}
 function clean(){tools.replaceChildren();msg.textContent='';held=''}
-function menu(){clean();mode='menu';run=null;bar('♡ Willow Creek','Best '+p.best,'Cosy best '+p.cosy);btn('♥ Adventure · 3 lives',()=>begin(false),true);btn('☁ Cosy · unlimited',()=>begin(true));tip.textContent='Jump with Space, ↑ or a tap. Avoid thorns, snails, mushrooms, bees, logs and gaps. Jump at the arrow, then jump again from the lily pad.'}
-function begin(cosy){clean();mode='play';run={cosy,hp:3,d:0,y:143,v:0,ground:true,shield:0,fruit:0,score:0,bonus:0,objects:[],next:170,index:0,buffer:0,coyote:0};playTools();beep()}
+function menu(){save();showRanks();clean();mode='menu';run=null;bar('♡ Willow Creek','Best '+p.best,'Cosy best '+p.cosy);btn('♥ Adventure · 3 lives',()=>begin(false),true);btn('☁ Cosy · unlimited',()=>begin(true));tip.textContent='Jump with Space, ↑ or a tap. Avoid thorns, snails, mushrooms, bees, logs and gaps. Jump at the arrow, then jump again from the lily pad.'}
+function begin(cosy){$("league").value=cosy?"Cosy":"Adventure";showRanks();clean();mode='play';run={cosy,hp:3,d:0,y:143,v:0,ground:true,shield:0,fruit:0,score:0,bonus:0,objects:[],next:170,index:0,buffer:0,coyote:0};playTools();beep()}
 function playTools(){clean();btn('Jump ↑',jump,true);btn('Pause',pause);tip.textContent='Tap the scene or press Space to jump. Every 10 berries restores a heart. Hearts and milk heal too. Jump at the river arrow, then again on the lily pad. P pauses.'}
-function pause(){if(mode==='play'){mode='pause';clean();btn('Resume',pause,true);btn('Go Home',menu)}else if(mode==='pause'){mode='play';playTools()}}
+function pause(){showRanks();if(mode==='play'){mode='pause';clean();btn('Resume',pause,true);btn('Go Home',menu)}else if(mode==='pause'){mode='play';playTools()}}
 function jump(){if(mode==='play')run.buffer=.14}
-function over(){mode='over';clean();btn('Try Again',()=>begin(run.cosy),true);btn('Go Home',menu);tip.textContent='Your treats are safe. Visit Feed the Kitten to use them.';beep(270,.4,90)}
+function over(){showRanks();mode='over';clean();btn('Try Again',()=>begin(run.cosy),true);btn('Go Home',menu);tip.textContent='Your treats are safe. Visit Feed the Kitten to use them.';beep(270,.4,90)}
 function land(x,w){R(x,143,w,47,'#ad6872');R(x,146,w,41,'#d89380');R(x,143,w,8,'#629268');R(x,142,w,5,'#aede82')
 for(let i=4;i<w-3;i+=9){R(x+i,150+i%25,4,2,'#f2b191');R(x+i,142-i%4,2,4,'#aede82');if(i%5===0){R(x+i,137,1,6,'#5b995d');R(x+i-1,136,4,3,cream);R(x+i,137,2,1,'#ffb651')}}}
 function obstacle(o,x){
@@ -110,7 +110,7 @@ if(mode==='play'){
  else obstacle(o,x)}
  g.globalAlpha=r.shield>0&&sin(t*20)>0?.52:1;cat(64,r.y,1,mode==='over',mode==='play'&&r.ground,r.shield>1.55);g.globalAlpha=1
  bar(r.cosy?'♡ Unlimited':'♥'.repeat(r.hp)+'♡'.repeat(3-r.hp),'🍓 '+r.fruit,Math.floor(r.d/10)+' m','Score '+r.score)
- if(mode==='over'){sky();tree(35,142);land(0,400);cat(58,142,1.6,true)}
+ if(mode==='over'){sky();land(0,400);cat(58,142,1.6,true)}
  if(mode==='over'||mode==='pause'){R(64,39,272,67,ink);R(66,41,268,63,'#fff2eb');txt(mode==='over'?'Oops! Kitty needs a little nap.':'Paused',200,66,12);txt('Score '+r.score+'   Best '+p[r.cosy?'cosy':'best']+'   Berries '+r.fruit,200,88,10)}
 }
 function pet(a){
@@ -129,12 +129,13 @@ function care(){clean();mode='care';action='';petUntil=0
  btn('🎀 Bows',closet,true);tip.textContent='Tap your kitten to pet her. Collect berries in Adventure and coins in Chase for treats, toys and bows.'}
 function closet(){clean();['Rose','Mint','Lilac','Honey'].forEach((name,i)=>btn(name+(p.bow===i?' ✓':p.owned.includes(i)?'':' · 5 🪙'),()=>{if(!p.owned.includes(i)){if(p.coins<5){msg.textContent='Earn five coins in Contribution Chase.';return}p.coins-=5;p.owned.push(i)}p.bow=i;save();closet()},p.bow===i));btn(p.hasBell?(p.bell?'Remove bell':'Wear bell'):'Bell · 3 🪙',()=>{if(!p.hasBell){if(p.coins<3){msg.textContent='Earn three coins in Chase.';return}p.coins-=3;p.hasBell=true}p.bell=!p.bell;save();closet()});btn('Back',care)}
 function lounge(){
- sky();R(0,0,400,7,ink);for(let x of [0,76,317,394])R(x,0,7,123,'#985b71');R(0,118,400,72,'#c57a76');for(let y=119;y<190;y+=14)R(0,y,400,2,'#98566c')
- for(let x of [0,334]){R(x,0,66,123,'#fdacc3');for(let i=0;i<4;i++)R(x+12+i*15,0,5,123,'#ea8da9');R(x,78,66,9,'#fff0cb')}
- O(200,151,116,25,ink);O(200,148,115,23,'#ef85a1');O(200,144,108,19,'#ffbfd0')
+ R(0,0,400,190,'#ffdae5');if(room().naturalWidth)g.drawImage(room(),458,127,342,162,0,0,400,190)
  let a=t<petUntil?action:'',play=['Yarn','Butterfly'].includes(a)
- cat(200+(play?sin(t*6)*28:0),146-(play?Math.abs(sin(t*6))*15:0),4,a==='Nap',play)
- if(a){txt(({Nap:'z z Z',Pet:'♥ ♥ ♥',Fish:'🐟',Yarn:'🧶',Butterfly:'🦋',Milk:'🥛',Strawberry:'🍓'})[a],play?244+sin(t*6)*45:a==='Pet'?200:267,play?98+sin(t*7)*30:a==='Pet'?58:135,18,'#c72264')}else if(msg.textContent==='Prrrr… ♡'||msg.textContent.includes('nap…'))msg.textContent=''
+ if(a==='Nap')txt('z Z z',219,52,15,'#71345e')
+ else if(a==='Pet')txt('♥  ♥  ♥',218,56+sin(t*4)*5,16,'#da2760')
+ else if(play){cat(126+sin(t*5)*23,157-Math.abs(sin(t*5))*21,2.1,false,true);txt(a==='Yarn'?'🧶':'🦋',159+sin(t*5)*31,111+sin(t*7)*21,20)}
+ else if(a){O(151,164,26,6,'#9c526c');O(151,157,24,10,'#ff9cbd');O(151,154,23,6,'#fff3ce');txt(a==='Fish'?'🐟':a==='Milk'?'🥛':'🍓',151,153,19)}
+ else if(p.bell||p.bow)cat(141,158,2.2)
  bar('Fullness '+p.food+'%','Happiness '+p.joy+'%','Energy '+p.energy+'%')}
 async function sync(){
  try{let res=await fetch('https://raw.githubusercontent.com/Nunusenpai/Nunusenpai/main/assets/garden.svg',{cache:'no-store'})
@@ -147,19 +148,19 @@ function chase(){clean();mode='chase';board=Array.from(grid,Number);hero=Math.ma
  btn('Restart',chase);tip.textContent='Use arrows, WASD or the pad. Collect every pink day. Darker pink earns more coins. The board scrolls as you move.'}
 function move(k){if(page!=='chase'||won)return;let dest=hero+({'↑':-1,'↓':1,'←':-7,'→':7})[k]
  if(dest<0||dest>=board.length||(Math.abs(dest-hero)===1&&Math.floor(hero/7)!==Math.floor(dest/7)))return
- hero=dest;steps++;startTime??=t
+ hero=dest;steps++;startTime??=performance.now()
  if(board[hero]){let n=board[hero];p.coins+=n;points+=n;left--;board[hero]=0;beep(430+n*120)
- if(!left){won=true;finished=Math.max(1,round(t-startTime));p.record=p.record?Math.min(finished,p.record):finished;msg.textContent='Garden cleared! '+finished+' seconds · Best '+p.record+' seconds';held='';btn('Spend coins',()=>go('kitten'),true)}save()}}
+ if(!left){won=true;finished=Math.max(1,round((performance.now()-startTime)/1000));p.record=p.record?Math.min(finished,p.record):finished;showRanks();msg.textContent='Garden cleared! '+finished+' seconds · Best '+p.record+' seconds';held='';btn('Spend coins',()=>go('kitten'),true)}save()}}
 function garden(){
  if(held&&t>repeat){repeat=t+.105;move(held)}
  let col=Math.floor(hero/7),first=Math.max(0,Math.min(col-9,Math.ceil(board.length/7)-19))
- sky();R(5,17,390,156,ink);R(7,19,386,152,'#fff7f2')
+ R(0,0,400,190,night?'#51365e':'#ffcee1');R(5,17,390,156,ink);R(7,19,386,152,'#fff7f2')
  for(let j=0;j<19;j++)for(let i=0;i<7;i++){let idx=(first+j)*7+i,x=11+20*j,y=25+i*20
- if(idx>=board.length)continue;R(x,y,18,18,pal[board[idx]]);if(board[idx])txt('✦',x+9,y+13,11,'#fff');if(hero===idx)cat(x+9,y+16,.76)}
+ if(idx>=board.length)continue;R(x,y,18,18,pal[board[idx]]);if(board[idx])txt('✦',x+9,y+13,11,'#fff');if(hero===idx)cat(x+9,y+16,.62)}
  txt('Weeks '+(first+1)+'–'+(first+19)+' / '+Math.ceil(board.length/7)+'   '+(live?'GitHub garden':'Saved garden'),200,13,10,night?'white':ink)
- bar('Days left '+left,'Coins +'+points,'Time '+(won?finished:startTime===null?0:Math.floor(t-startTime))+'s')}
-function go(k){if(run)save();held='';page=k;location.hash=k;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===k));({adventure:menu,kitten:care,chase})[k]()}
-function route(){let k=location.hash.slice(1);if(!['adventure','kitten','chase'].includes(k))k='adventure';if(k!==page)go(k)}
+ bar('Days left '+left,'Coins +'+points,'Time '+(won?finished:startTime===null?0:Math.floor((performance.now()-startTime)/1000))+'s')}
+function go(k){if(run)save();held='';page=k;location.hash=k;$('league').value=k==='adventure'?'Adventure':'Chase';showRanks();document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===k));({adventure:menu,kitten:care,chase})[k]()}
+function route(){let k=location.hash.slice(1);if(!['adventure','kitten','chase'].includes(k))k='chase';if(k!==page)go(k)}
 onhashchange=route;document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{b.blur();if(page!==b.dataset.page)go(b.dataset.page)})
 cv.onclick=()=>{if(page==='kitten')pet('Pet');else if(mode==='play')jump();else if(mode==='menu')begin(false)}
 onkeydown=e=>{if(e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;let k=({ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',w:'↑',s:'↓',a:'←',d:'→'})[e.key]
@@ -171,5 +172,38 @@ function frame(ms){let dt=Math.min(.04,(ms-prev)/1000);prev=ms;t+=dt
  if(mode==='menu'){sky(t*9);land(0,400);cat(112,142,2,false,true);berry(174,122+sin(t*3)*3,2);berry(218,115+sin(t*3)*3,2);berry(262,122+sin(t*3)*3,2);txt('Choose your adventure',200,177,12,'#4e2942')}
  else if(page==='adventure')game(dt);else if(page==='chase')garden();else lounge()
  requestAnimationFrame(frame)}
-route();sync();requestAnimationFrame(frame)
+
+const thread='https://github.com/Nunusenpai/Nunusenpai/issues/1',myScore=()=>({Chase:p.record,Adventure:p.best,Cosy:p.cosy})[$('league').value]
+let results=[],state='Loading scores…',busy=false
+function showRanks(){
+ let game=$('league').value,fast=game==='Chase',byUser=new Map(),format=x=>x+(fast?' s':' pts')
+ $('personal').textContent='Your best on this device · '+(myScore()?format(myScore()):'No score yet')
+ $('ranks').replaceChildren();$('post').replaceChildren()
+ for(let row of results){
+ let m=/^Nunu Arcade v1 (Chase|Adventure|Cosy) ([1-9][0-9]{0,8})$/.exec(row.body?.trim())
+ if(!m||m[1]!==game||!row.user?.login||row.user.type==='Bot')continue
+ let old=byUser.get(row.user.login),n=Number(m[2]);if(!old||(fast?n<old:n>old))byUser.set(row.user.login,n)
+ }
+ for(let [user,value] of [...byUser].sort((a,b)=>fast?a[1]-b[1]:b[1]-a[1]).slice(0,10)){
+ let li=document.createElement('li'),b=document.createElement('b');li.textContent='@'+user;b.textContent=format(value);li.append(b);$('ranks').append(li)}
+ $('status').textContent=state||(byUser.size?'Top 10 · one personal best per player':'No public scores yet. Be the first!')}
+async function loadBoard(){
+ if(busy)return;busy=true;state='Loading scores…';showRanks()
+ try{let rows=[];for(let n=1;n<=20;n++){
+ let res=await fetch('https://api.github.com/repos/Nunusenpai/Nunusenpai/issues/1/comments?per_page=100&page='+n,{cache:'no-store'})
+ if(!res.ok)throw Error();let part=await res.json();rows.push(...part);if(part.length<100)break}
+ results=rows;state=rows.length===2000?'Showing the first 2,000 comments.':''}catch{state='Scores unavailable right now. Try Refresh or open the score thread.'}
+ busy=false;showRanks()}
+$('league').onchange=showRanks;$('refresh').onclick=loadBoard
+$('share').onclick=async()=>{
+ if(mode==='play')pause()
+ let area=$('post'),score=myScore(),game=$('league').value
+ if(!score){area.textContent=game==='Chase'?'Clear the garden first, then share your time.':'Play this mode first to earn a score.';return}
+ let code='Nunu Arcade v1 '+game+' '+score,field=document.createElement('input'),link=document.createElement('a')
+ field.readOnly=true;field.value=code;field.setAttribute('aria-label','Score to copy');field.onclick=()=>field.select()
+ link.href=thread+'#new_comment_field';link.target='_blank';link.rel='noopener';link.textContent='Open GitHub and post your score ↗'
+ let text='Copy the score below.'
+ try{await navigator.clipboard.writeText(code);text='Score copied.'}catch{}
+ area.replaceChildren(text+' Sign in on GitHub, paste this line into a new comment and submit it. Return here and press Refresh.',field,link)}
+route();sync();requestAnimationFrame(frame);loadBoard()
 </script></html>
