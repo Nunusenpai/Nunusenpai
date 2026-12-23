@@ -1,4 +1,4 @@
-<img width="100%" src="assets/night.svg" alt="Pixel café overlooking a willow and a stream">
+<img width="100%" src="assets/day.svg" alt="Pixel café overlooking a willow and a stream">
 
 # Hi, I’m Nunu Rai <img width="80" src="assets/kitten.svg" alt="A blinking kitten">
 
