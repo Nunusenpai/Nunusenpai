@@ -28,12 +28,6 @@ I enjoy building web apps and ML tools. I’m interested in AI engineering and t
 
 ## 🍄 My Little Arcade
 
-### Closer look at this cutie first
-
-<img src="assets/kitten-treat.svg" width="100%" alt="Kitty on her pink cushion with a bowl of milk and a steaming mug">
-
-### 🍄 Nunu’s Adventure
-
 <a href="https://nunusenpai.github.io/Nunusenpai/#adventure"><img src="assets/willow-trip.svg" width="100%" alt="Play Nunu’s Adventure — Kitty crossing the stream beneath the willow"></a>
 
 🍄 Can you get Kitty to the cottage with dry paws? 🍄
